@@ -32,6 +32,8 @@ This document grows as each notebook is finished. **Status: notebook 01 of 4 fin
 
 A plain decision tree, scored on 5,000 forest plots it never saw, is right **77.2%** of the time. Always guessing the most common tree is right 48.8% of the time, so the map measurements are worth about 28 points. The tree scores 100% on its own training plots, a 23-point overfitting gap. It is weakest on Aspen (44% found) and Douglas-fir (52%), and its mistakes are mostly between neighbors: Spruce/fir and Lodgepole pine swap with each other, and Aspen is often called Lodgepole pine.
 
+The improvement loop then reached **87.3%** after 20 generations, 10 points higher, with an extra-trees forest. But ten random models in its first generation had already found almost all of that, and the loop stalled from generation 3. Its winner gained most on the common cover types, the ones overall accuracy rewards.
+
 | # | Finding | Key number | Notebook |
 | --- | --- | --- | --- |
 | 1 | The forest is lopsided | 85% of plots are two cover types | 01, Step 2 |
@@ -40,6 +42,11 @@ A plain decision tree, scored on 5,000 forest plots it never saw, is right **77.
 | 4 | The plain tree memorized its training plots | 100% on training plots vs 77.2% held out | 01, Step 7 |
 | 5 | Aspen and Douglas-fir are the weak spots | 44% and 52% found | 01, Step 8 |
 | 6 | The mistakes are between neighbors | 21% of Spruce/fir called Lodgepole pine | 01, Step 9 |
+| 7 | The loop beat the plain tree | 87.26% vs 77.2% (+10.1 points) | 02, Steps 5, 7 |
+| 8 | Chance found most of it; then the loop stalled | 87.20% in generation 1; +0.06 points after; 38 models | 02, Steps 5–6 |
+| 9 | Forests won | All 26 models above the baseline were forests | 02, Step 8 |
+| 10 | The winner helped the common trees most | 1,141 → 637 mistakes; Aspen 51%; Cottonwood/willow 65% → 48% | 02, Step 9 |
+| 11 | Still memorizing, but the gap halved | 22.8 → 12.7 points | 02, Step 10 |
 
 ## Notebook 01: Data and baseline
 
@@ -115,7 +122,47 @@ A plain decision tree, scored on 5,000 forest plots it never saw, is right **77.
 
 ## Notebook 02: The evolution loop
 
-Findings will be added here when notebook 02 is finished.
+The loop builds ten models, keeps the best three, changes each a little to make the next ten, and repeats for 20 generations. Each model is one combination of five settings: model type, number of trees, depth limit, leaf size and feature share.
+
+### Finding 7. The loop beat the plain tree by 10 points
+
+**Key numbers.** Best model after 20 generations: **87.26%** of held-out plots right, against 77.2% for the plain tree (+10.1 points). The winner is an extra-trees forest: 300 trees, depth limit 40, leaf size 1, every feature considered at each split.
+
+**What it means.** The winner uses the same "keep asking questions" settings that made notebook 01's single tree memorize. Averaging 300 such trees cancels each tree's quirks, so the forest keeps the detail without most of the overfitting.
+
+**What's next.** E-025 looks inside the winner: whether it fixed the Aspen and Douglas-fir weak spots and how big its training-versus-held-out gap is. [Notebook 02, Steps 5 and 7]
+
+### Finding 8. Chance found most of the gain, then the loop stalled
+
+**Key numbers.** Best by generation: 87.20% (generation 1, ten random models), 87.22% (generation 2), 87.26% (generation 3), then unchanged through generation 20. Median: 74.3%, 81.2%, 86.7%, then about 87.0% from generation 4. New models trained per generation: 10, 7, 7, 3, 5, 3, 0, 1, 0, 1, 1, then 0 from generation 12. Total: 38 models, 1.3 minutes.
+
+**What it means.** The keep-and-change loop added 0.06 of a point on top of a lucky first draw: three more correct plots out of 5,000. By generation 4 nearly every model was a deep extra-trees forest, and changing one setting by one step kept landing on settings already scored. The loop had converged and stopped exploring. That is a real limit of this kind of search, not a bug.
+
+**What's next.** Notebook 03 gives the loop, random guessing and Optuna the same budget, to test whether any of them does better than a good random draw. [Notebook 02, Steps 5 and 6]
+
+### Finding 9. Forests won; a single tree never beat the baseline
+
+**Key numbers.** 37 distinct models (38 trained; two decision trees differed only in tree count, which a single tree ignores). 26 beat 77.2%, all of them forests. Extra trees: 19 models, median 87.0%, best 87.26%. Random forests: 10 models, best 84.9%. Decision trees: 8 models, best 77.2%. The worst model was also extra trees (69.1%, 25 trees, depth limit 6, leaf size 8).
+
+**What it means.** The type of model mattered most, but only with the right settings: deep trees and small leaves.
+
+**What's next.** Check what the winner actually fixed. [Notebook 02, Step 8]
+
+### Finding 10. The winner helped the common trees most
+
+**Key numbers.** Wrong answers: 1,141 (plain tree) to 637 (winner). Share found, plain tree to winner: Ponderosa pine 78% to 93%, Lodgepole pine 80% to 92%, Spruce/fir 77% to 83%, Krummholz 77% to 81%, Douglas-fir 52% to 79%, Aspen 44% to 51%, Cottonwood/willow 65% to 48% (15 of 23 plots to 11). Lodgepole called Spruce/fir: 16% to 7%.
+
+**What it means.** The loop was steered only by overall accuracy, and 85% of the held-out plots are Spruce/fir or Lodgepole pine. It improved exactly what it was scored on. A loop that should care about rare cover types would need a score that counts them, such as average recall across types.
+
+**What's next.** Check whether the winner still memorizes. [Notebook 02, Step 9]
+
+### Finding 11. Still memorizing, but the gap halved
+
+**Key numbers.** Training plots: 100% for both. Held-out: 77.2% (plain tree) and 87.3% (winner). Gap: 22.8 to 12.7 points.
+
+**What it means.** The winner memorizes as completely as the plain tree; it does better on new plots because it averages 300 trees whose individual mistakes cancel out. For this kind of model, a 100% training score is expected; the held-out score is the one to trust.
+
+**What's next.** Notebook 03 races the loop against random guessing and Optuna. [Notebook 02, Step 10]
 
 ## Notebook 03: The search race
 

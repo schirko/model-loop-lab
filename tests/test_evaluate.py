@@ -135,3 +135,13 @@ def test_cover_type_report_counts_and_rates():
     assert report["correct"].sum() == 4
     # a type with no plots and no predictions has no rates, not an error
     assert pd.isna(report.loc["Aspen", "recall"])
+
+
+def test_train_and_test_scores_shows_a_memorizing_tree(small_data):
+    from sklearn.tree import DecisionTreeClassifier
+    X, y = small_data
+    split = ev.make_split(X, y, seed=0)
+    train, test = ev.train_and_test_scores(DecisionTreeClassifier(random_state=0), split)
+    assert train == 1.0
+    assert 0 < test < train
+    assert test == pytest.approx(ev.evaluate(DecisionTreeClassifier(random_state=0), split))

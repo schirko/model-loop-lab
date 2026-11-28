@@ -171,7 +171,7 @@ It never writes `scott\index.html` or `scott\styles.css`; the portfolio project 
 
 **The presentation.** `presentation/build_deck.js` builds the deck as a native PowerPoint (editable text and charts, speaker notes on every slide) following `docs/PRESENTATION_PLAN.md`. `presentation/make_formats.py` turns that one file into everything published in `site/presentation/`: the `.pptx`, a PDF, every slide as a PNG (zipped), a single-file web page with slide controls and speaker notes that works offline, `cover.png`, and `deck.json` (slide count and file sizes). The overview's "The story, as a presentation" section links them, and a test checks its slide count and sizes against `deck.json`. Rebuilding needs Node with `pptxgenjs`, LibreOffice and Poppler, so Claude rebuilds it as each notebook's slides are added; the published files are committed with the site.
 
-**The evolution loop (`src/evolve.py`).** A model's settings are five "genes": model type (decision tree, random forest, extra trees), number of trees, maximum depth, minimum leaf size and feature share, 5,670 combinations in all (`SEARCH_SPACE`). Generation 1 is ten random settings. Each generation every model is scored with `evaluate()`, the best three survive unchanged, and seven children are made by `mutate()`, which moves one setting one step to a neighboring value (or switches the model type). Scores are cached by settings, so survivors are never retrained and the best score can never fall; 20 generations train at most 143 models. `generation_summary()` gives best, median and worst per generation, and `to_web()` writes the site's `evolution.json`. One seed (42) makes the whole run repeatable.
+**The evolution loop (`src/evolve.py`).** A model's settings are five "genes": model type (decision tree, random forest, extra trees), number of trees, maximum depth, minimum leaf size and feature share, 5,670 combinations in all (`SEARCH_SPACE`). Generation 1 is ten random settings. Each generation every model is scored with `evaluate()`, the best three survive unchanged, and seven children are made by `mutate()`, which moves one setting one step to a neighboring value (or switches the model type). Scores are cached by settings, so survivors are never retrained and the best score can never fall; 20 generations train at most 143 models. `generation_summary()` gives best, median and worst per generation, `best_settings()` returns the top model's settings (also from a saved CSV), `models_tried()` lists each distinct model once, and `to_web()` writes the site's `evolution.json`. One seed (42) makes the whole run repeatable.
 
 **Charts.** Notebooks save charts with `save_web_chart(fig, name)` from `src/web_results.py` (150 dpi PNG, white background, site colors `SPRUCE`, `GRAY`, `AMBER`). The overview, the findings and the presentation all use these same files.
 
@@ -214,6 +214,32 @@ One seed (42) drives every random step, so rerunning a notebook gives the same n
 ## Part 4. Development log
 
 Newest first. Every addition, removal or change goes here.
+
+### 2026-11-25: E-025 done (notebook 02 finished) and E-035 portfolio screenshot
+
+**Real results (Steps 8–10):** 38 models trained, 37 distinct (two decision trees differed only in tree count). Extra trees: 19 models, median 87.0%; best random forest 84.9%; best decision tree 77.2%. 26 models beat the baseline, all forests. Winner vs plain tree: 637 vs 1,141 wrong; recall Ponderosa 78→93%, Lodgepole 80→92%, Spruce/fir 77→83%, Krummholz 77→81%, Douglas-fir 52→79%, Aspen 44→51%, Cottonwood/willow 65→48% (23 plots). Lodgepole called Spruce/fir 16→7%. Training 100% for both; gap 22.8 → 12.7 points.
+**Changed:** `scripts/make_nb_02.py`: "What it means" for Steps 8–10 and a "Notebook 02 in short" table; the cover-type chart puts each label right of both dots and colors a drop amber (the Cottonwood/willow label had overlapped its line). `site/index.html`: stat cards now 77.2% / 87.3% / 0.06 pts / 51%; "Inside the winner" paragraph; findings for Steps 8–10; three new figures; notebook 02 card links to the published notebook. `site/notebooks/index.html`: 02 marked Finished and linked. `docs/FINDINGS.md`: findings 9–11 and table rows 7–11.
+**Added:** `scripts/portfolio_screenshot.js` (E-035). The portfolio card's screenshot showed a scrollbar strip on its right edge. It was retaken: build the site into a folder `<root>/scott/model-loop-lab`, then `node scripts/portfolio_screenshot.js <root>` (needs `npm install playwright @fontsource-variable/newsreader @fontsource/public-sans`); it serves the folder, swaps Google Fonts for local copies, hides the scrollbar, and shoots the overview at 1440 × 810 in light mode. The result is resized to 800 × 450 and saved as `Schirko\scott\images\screenshots\model-loop-lab.png`, the one portfolio file this project owns. Claude ran it in its workspace; it does not run as part of the build.
+
+### 2026-11-24: E-025 look inside the winner (code)
+
+**Added:** `best_settings()` and `models_tried()` in `src/evolve.py`; `train_and_test_scores()` in `src/evaluate.py`; 4 tests (suite now 60). Notebook 02 Steps 8–10: every model tried by model type (`winning_settings.png`), plain tree vs winner recall by cover type with the Spruce/fir–Lodgepole mix-up rates (`winner_vs_baseline.png`), training vs held-out accuracy for both (`train_vs_heldout.png`), and a closing "Notebook 02 in short". Step 7's "What's next" now leads into Step 8.
+**Left:** the real run on the PC, then the notes.
+
+### 2026-11-24: E-010 done: notebook 02 full run and notes
+
+**Real result:** 20 generations in 1.3 minutes on Scott's PC; 38 models trained (of a possible 143). Best by generation: 87.20%, 87.22%, then 87.26% from generation 3 to 20. Median: 74.3%, 81.2%, 86.7%, then about 87.0% from generation 4. New models per generation: 10, 7, 7, 3, 5, 3, 0, 1, 0, 1, 1, then 0 from generation 12. Winner: extra trees, 300 trees, depth limit 40, leaf size 1, feature share 1.0, 87.26% (+10.1 points).
+**Files made by the run (on the PC):** `results/evolution_log.csv`, `results/web/evolution.json`, `results/web/images/evolution_generations.png`.
+**Changed:** `scripts/make_nb_02.py` and notebook 02: Step 5 and Step 6 "What it means" written from the run; Step 5's time estimate (was "15 to 30 minutes") now states the real 1.3 minutes and explains why repeats are not retrained; Step 5's "usually 7 new models" corrected; the chart's band now has a legend entry ("Range, worst to best").
+**Changed:** `site/loop/index.html` "What it means" under the generations chart written from the run. `site/index.html`: "The loop so far" paragraph, two notebook 02 key findings, the `evolution_generations.png` figure, notebook 02 card status. `docs/FINDINGS.md`: notebook 02 findings 7 and 8.
+**Finding to carry forward:** the loop converged by generation 4 and then mostly regenerated settings it had already scored. Notebook 03 (the search race) is where this is tested against random guessing and Optuna on an equal budget.
+
+### 2026-11-20: E-010 notebook 02 full run (code)
+
+**Real result so far:** generation 1 (ten random models): only 3 beat the 77.2% baseline; the best, extra trees with 300 trees, no depth limit and leaf size 1, scored 87.2% (+10.0 points); every model limited to depth 6 scored below the baseline. Written into notebook 02, Step 4.
+**Added:** notebook 02 Steps 5–7: the full run with one progress line per generation (best, median, new models, seconds), every model saved to `results/evolution_log.csv`, a generations table and the `evolution_generations.png` chart (best and median per generation, best-to-worst band, baseline line), and `results/web/evolution.json` via `to_web()` and `save_web_result()`.
+**Changed:** `site/loop/index.html` shows the feature-share setting in the "Inside a generation" table and step text.
+**Fixed before release:** a line break inside one print statement became a real newline in the generated notebook and broke the cell; caught by the test run and replaced with a separate `print()`.
 
 ### 2026-11-20: E-009 evolution loop; notebook 02 Steps 1–4
 

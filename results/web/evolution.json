@@ -1,0 +1,775 @@
+{
+ "sample": false,
+ "recorded": "2026-11-27",
+ "dataset": "Forest Covertype (stratified sample of 20,000 plots)",
+ "metric": "Accuracy on held-out plots",
+ "baseline": {
+  "label": "Default decision tree",
+  "score": 0.7718
+ },
+ "population": 10,
+ "keep": 3,
+ "models_trained": 38,
+ "generations": [
+  {
+   "gen": 1,
+   "best": 0.872,
+   "median": 0.7434,
+   "worst": 0.6908,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.872
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 4,
+      "max_features": 0.3
+     },
+     "score": 0.8048
+    },
+    {
+     "model": "Random forest",
+     "params": {
+      "n_estimators": 25,
+      "max_depth": 26,
+      "min_samples_leaf": 12,
+      "max_features": 0.5
+     },
+     "score": 0.7896
+    }
+   ]
+  },
+  {
+   "gen": 2,
+   "best": 0.8722,
+   "median": 0.8123,
+   "worst": 0.7434,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.872
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 2,
+      "max_features": 1.0
+     },
+     "score": 0.8642
+    }
+   ]
+  },
+  {
+   "gen": 3,
+   "best": 0.8726,
+   "median": 0.8669,
+   "worst": 0.7718,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.872
+    }
+   ]
+  },
+  {
+   "gen": 4,
+   "best": 0.8726,
+   "median": 0.871,
+   "worst": 0.8612,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 5,
+   "best": 0.8726,
+   "median": 0.8702,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 6,
+   "best": 0.8726,
+   "median": 0.87,
+   "worst": 0.8464,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 7,
+   "best": 0.8726,
+   "median": 0.8671,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 8,
+   "best": 0.8726,
+   "median": 0.8703,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 9,
+   "best": 0.8726,
+   "median": 0.8668,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 10,
+   "best": 0.8726,
+   "median": 0.8697,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 11,
+   "best": 0.8726,
+   "median": 0.8635,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 12,
+   "best": 0.8726,
+   "median": 0.8702,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 13,
+   "best": 0.8726,
+   "median": 0.8702,
+   "worst": 0.7718,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 14,
+   "best": 0.8726,
+   "median": 0.8698,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 15,
+   "best": 0.8726,
+   "median": 0.8707,
+   "worst": 0.7616,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 16,
+   "best": 0.8726,
+   "median": 0.871,
+   "worst": 0.7718,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 17,
+   "best": 0.8726,
+   "median": 0.8709,
+   "worst": 0.849,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 18,
+   "best": 0.8726,
+   "median": 0.8704,
+   "worst": 0.7718,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 19,
+   "best": 0.8726,
+   "median": 0.87,
+   "worst": 0.7718,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  },
+  {
+   "gen": 20,
+   "best": 0.8726,
+   "median": 0.8701,
+   "worst": 0.8464,
+   "top": [
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8726
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 300,
+      "max_depth": "None",
+      "min_samples_leaf": 1,
+      "max_features": 0.8
+     },
+     "score": 0.8722
+    },
+    {
+     "model": "Extra trees",
+     "params": {
+      "n_estimators": 200,
+      "max_depth": 40,
+      "min_samples_leaf": 1,
+      "max_features": 1.0
+     },
+     "score": 0.8722
+    }
+   ]
+  }
+ ]
+}

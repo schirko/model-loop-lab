@@ -140,3 +140,11 @@ def evaluate(model, split: Split) -> float:
     """
     fitted = clone(model).fit(split.X_train, split.y_train)
     return float(accuracy_score(split.y_test, fitted.predict(split.X_test)))
+
+
+def train_and_test_scores(model, split: Split) -> tuple[float, float]:
+    """Train a fresh copy of `model` and return (accuracy on its own training
+    plots, accuracy on the held-out plots). A big gap between the two means the
+    model memorized its training plots instead of learning general rules."""
+    fitted = clone(model).fit(split.X_train, split.y_train)
+    return float(fitted.score(split.X_train, split.y_train)), float(fitted.score(split.X_test, split.y_test))

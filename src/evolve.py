@@ -191,6 +191,32 @@ def generation_summary(log: pd.DataFrame) -> pd.DataFrame:
     })
 
 
+def _clean(key: str, value):
+    """Turn a value read back from a log (or a CSV of one) into the search-space value."""
+    if key == "max_depth":
+        return None if value is None or pd.isna(value) else int(value)
+    if key in ("n_estimators", "min_samples_leaf"):
+        return int(value)
+    if key == "max_features":
+        return value if value == "sqrt" else float(value)
+    return value
+
+
+def best_settings(log: pd.DataFrame) -> Settings:
+    """The settings of the highest-scoring model the loop ever tried."""
+    row = log.sort_values(["score", "generation"], ascending=[False, True]).iloc[0]
+    return Settings(**{k: _clean(k, row[k]) for k in SEARCH_SPACE})
+
+
+def models_tried(log: pd.DataFrame) -> pd.DataFrame:
+    """One row per distinct model the loop trained: its settings, score and the
+    generation it first appeared in. Survivors repeat in the log; here they appear once."""
+    first = log.sort_values("generation").drop_duplicates("label", keep="first")
+    out = first[["generation", "score", "label", *SEARCH_SPACE]].rename(columns={"generation": "first_seen"})
+    out["model_name"] = out["model"].map(MODEL_NAMES)
+    return out.sort_values("score", ascending=False).reset_index(drop=True)
+
+
 def to_web(log: pd.DataFrame, baseline: dict, keep: int, sample_size: int) -> dict:
     """Shape the log for the website's evolution.json (see site/data/evolution.json)."""
     summary = generation_summary(log)

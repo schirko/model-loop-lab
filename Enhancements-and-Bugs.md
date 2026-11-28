@@ -15,7 +15,7 @@ The working list for this project, maintained by Claude.
 | # | Notebook | What it answers | Milestone | Status |
 |---|---|---|---|---|
 | 01 | `01_data_and_baseline.ipynb` | What does the data look like, and how good is a plain model? | M1 | Done: baseline 77.2% |
-| 02 | `02_evolution_loop.ipynb` | Can a program find better models on its own? | M2 | In progress: Steps 1–4 written |
+| 02 | `02_evolution_loop.ipynb` | Can a program find better models on its own? | M2 | Done: best 87.3%; forests won; rare types lag |
 | 03 | `03_search_race.ipynb` | Does the loop beat Optuna and random guessing? | M3 | Planned |
 | 04 | `04_model_collapse.ipynb` | What happens when models learn only from other models? | M4 | Planned |
 
@@ -31,6 +31,7 @@ None.
 
 | ID | Bug | Found | Fixed | How it was fixed |
 |---|---|---|---|---|
+| B-008 | E-010's files on the PC (notebook 02, its generator, the loop page and two docs) were back at their E-009 versions a minute after being written, so the run used the old notebook (Steps 1–4 only) and that was committed | 2026-11-20 | 2026-11-20 | Files rewritten and their sizes checked on the PC. Same pattern as B-007: something restored the older copies (an editor saving open files, or a git restore). Claude now checks the PC's sizes after every write |
 | B-006 | Commands typed as `python` ran the Life Expectancy project's environment, not this one: packages went to the wrong place and `jupyter` could not find a kernel | 2026-11-16 | 2026-11-16 | Every command now calls `.venv\Scripts\python` directly; the guide says so |
 | B-007 | Some of Claude's file updates were undone on the PC (PyCharm saved its older open copies over them) | 2026-11-16 | 2026-11-16 | Files rewritten and sizes checked; when PyCharm reports a file changed on disk, choose Load File System Changes |
 | B-005 | Notebook 01 Step 8 stopped with "The '.style' accessor requires jinja2" | 2026-11-16 | 2026-11-16 | Formatted the recall and precision columns as text instead of using pandas `.style`, so no extra package is needed |
@@ -47,10 +48,11 @@ All done.
 
 ### Notebook 02: Evolution loop
 
+All required items done. One optional idea:
+
 | ID | Enhancement | Priority | Status |
 |---|---|---|---|
-| E-010 | Notebook 02: run all 20 generations, write `results/web/evolution.json`, and write the "What it means" notes from the real run (Steps 4 onward) | P1 | Open |
-| E-025 | Notebook 02 charts (best and median per generation, winning settings, winner vs baseline by cover type, training vs held-out gap); add the feature-share column to the site's generation table | P2 | Open |
+| E-034 | Optional loop variant: when a generation trains no new models, change two settings instead of one (or add fresh random models) so the loop keeps exploring; compare with the plain loop in notebook 03 | P3 | Open |
 
 ### Notebook 03: Search race
 
@@ -88,6 +90,9 @@ All done.
 | E-006 | First commit and push of the project repo (`master` branch, `.idea` untracked) | Project | 2026-11-15 |
 | E-016 | Portfolio screenshot `model-loop-lab.png` (made by the portfolio session) | Site | 2026-11-15 |
 | E-017 | Portfolio card added, status "In progress" (made by the portfolio session) | Site | 2026-11-15 |
+| E-035 | Portfolio card screenshot retaken from the current overview: 800 × 450, real fonts, no scrollbar strip on the right (`scripts/portfolio_screenshot.js`) | Site | 2026-11-25 |
+| E-025 | Notebook 02 Steps 8–10 and "Notebook 02 in short": every model by type (`winning_settings.png`), winner vs plain tree by cover type (`winner_vs_baseline.png`), training vs held-out gap (`train_vs_heldout.png`); `best_settings()`, `models_tried()`, `train_and_test_scores()` with 4 tests; overview, Notebooks page and FINDINGS updated (findings 9–11) | Notebook 02 | 2026-11-25 |
+| E-010 | Notebook 02 Steps 5–7: full 20-generation run (1.3 minutes, 38 models), `results/evolution_log.csv`, generations table and chart, `results/web/evolution.json`; notes written from the real run (best 87.26%, +10.1 points, flat from generation 3); loop page, overview and FINDINGS updated | Notebook 02 | 2026-11-24 |
 | E-009 | `src/evolve.py`: five settings (model type, trees, depth, leaf size, feature share; 5,670 combinations), mutation by one small step, population 10, keep 3, survivors never retrained, `to_web()` for the site; 12 pytest tests. Notebook 02 Steps 1–4: setup, the settings, how a child is made, generation 1 scored with a dot chart | Notebook 02 | 2026-11-20 |
 | E-027 | Presentation part 1 (13 slides: opening and every step of notebook 01) built as native PowerPoint with speaker notes (`presentation/build_deck.js`) | Presentation | 2026-11-20 |
 | E-028 | PDF, slide PNGs (zipped), one-file offline web page with speaker notes, and cover, all made from the one PowerPoint (`presentation/make_formats.py`), published in `site/presentation/` | Presentation | 2026-11-20 |
@@ -107,6 +112,10 @@ All done.
 
 | Date | Change |
 |---|---|
+| 2026-11-25 | E-025 done: notebook 02 finished. Winner 637 mistakes vs 1,141; Douglas-fir +26 points; Aspen 51%; Cottonwood/willow down; training gap 22.8 → 12.7 points. E-035: portfolio screenshot retaken. **To reach Live:** E-026 (02 slides), E-011/E-012 (notebook 03), E-013/E-014 (notebook 04), then E-021. |
+| 2026-11-24 | E-010 done: notebook 02's full run. Best 87.26% (+10.1 points over the baseline), reached in generation 3 and never beaten; only 38 models trained because the loop kept repeating settings. |
+| 2026-11-20 | B-008 found and fixed: E-010's files had reverted on the PC; rewritten and verified. |
+| 2026-11-20 | E-010 code written; generation 1's real result (3 of 10 random models beat 77.2%, best 87.2%) written into Step 4. The site's loop table gains a feature-share column. |
 | 2026-11-20 | E-009 done: evolution loop code and notebook 02 Steps 1–4. Recall chart now marks amber only for cover types more than 5 points below the overall score, matching the deck. Tests now 56. |
 | 2026-11-20 | Presentation part 1 published in all formats and linked from the overview (E-027 to E-029). The deck now grows with each notebook (E-026). Tests now 44. |
 | 2026-11-20 | Overview rebuilt (E-031), notebooks and findings published as web pages (E-015, E-032), notebook 01 charts (E-033). E-015 moved forward from M5. Tests now 41. |

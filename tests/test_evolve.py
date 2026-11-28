@@ -118,3 +118,27 @@ def test_to_web_matches_the_site_format(split):
         assert g["worst"] <= g["median"] <= g["best"] <= 1.5
         assert len(g["top"]) == 3
         assert {"n_estimators", "max_depth", "min_samples_leaf"} <= g["top"][0]["params"].keys()
+
+
+def test_best_settings_is_the_top_score(split):
+    log = evo.evolve(split, population=6, keep=2, generations=3, scorer=fake_scorer)
+    best = evo.best_settings(log)
+    assert best.label() == log.loc[log["score"].idxmax(), "label"]
+
+
+def test_best_settings_reads_a_saved_csv(split, tmp_path):
+    log = evo.evolve(split, population=6, keep=2, generations=3, scorer=fake_scorer)
+    log.to_csv(tmp_path / "log.csv", index=False)
+    back = evo.best_settings(pd.read_csv(tmp_path / "log.csv"))
+    assert back == evo.best_settings(log)
+    for key, values in evo.SEARCH_SPACE.items():
+        assert getattr(back, key) in values
+
+
+def test_models_tried_lists_each_model_once(split):
+    log = evo.evolve(split, population=6, keep=2, generations=4, scorer=fake_scorer)
+    tried = evo.models_tried(log)
+    assert tried["label"].is_unique
+    assert len(tried) == int(log["new"].sum())
+    assert tried["score"].is_monotonic_decreasing
+    assert set(tried["model_name"]) <= set(evo.MODEL_NAMES.values())

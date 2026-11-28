@@ -41,7 +41,7 @@
     <h1>The loop works</h1>
     <p class="mll-lede">A small evolutionary search hunts for better forest-cover models. Each generation it builds ten candidate models, scores them on plots they never saw, keeps the top three and makes new candidates by changing their settings a little.</p>
     <ol class="mll-steps">
-      <li><strong>Build</strong><span>Ten models with different settings: model type, number of trees, tree depth, leaf size.</span></li>
+      <li><strong>Build</strong><span>Ten models with different settings: model type, number of trees, tree depth, leaf size and feature share.</span></li>
       <li><strong>Score</strong><span>Each one predicts forest cover on held-out plots. Accuracy is the score.</span></li>
       <li><strong>Keep</strong><span>The three best survive. The other seven are dropped.</span></li>
       <li><strong>Change</strong><span>The survivors are copied with small random changes to make the next ten.</span></li>
@@ -59,7 +59,7 @@
     <div class="mll-notes">
       <div><h3>What we're looking for</h3><p>Whether the loop finds better models on its own, and whether the gains keep coming or level off.</p></div>
       <div><h3>How to read it</h3><p>Each point is one generation. The top line is that generation's best model and the middle line is its typical (median) model. The dashed line is the plain decision tree everything is compared against.</p></div>
-      <div><h3>What it means</h3><p class="mll-wait">Written from the real run in milestone 3.</p></div>
+      <div><h3>What it means</h3><p>The loop beat the plain tree by about 10 points, but almost all of that came in generation 1, from ten random models. Keeping the best and changing them a little added only 0.06 of a point, reaching 87.26% in generation 3 and never moving after that. The median caught up by generation 4: the population had converged on one family of models (extra-trees forests with deep trees), and new children kept repeating settings already tried. Only 38 of a possible 143 models were ever trained.</p></div>
       <div><h3>What's next and why</h3><p>A loop that improves is only interesting if it beats simpler options, so the next chart races it against a standard tuning library and random guessing.</p></div>
     </div>
   </section>
@@ -90,7 +90,7 @@
     </div>
     <div class="mll-table-wrap">
       <table class="mll-table">
-        <thead><tr><th>Rank</th><th>Model</th><th class="num">Trees</th><th class="num">Max depth</th><th class="num">Min leaf size</th><th class="num">Accuracy</th></tr></thead>
+        <thead><tr><th>Rank</th><th>Model</th><th class="num">Trees</th><th class="num">Max depth</th><th class="num">Min leaf size</th><th class="num">Feature share</th><th class="num">Accuracy</th></tr></thead>
         <tbody id="gen-table"></tbody>
       </table>
     </div>
@@ -171,6 +171,7 @@
     document.getElementById("gen-table").innerHTML = gen.top.map((m, i) =>
       "<tr><td>" + (i + 1) + "</td><td>" + m.model + "</td><td class=num>" + m.params.n_estimators +
       "</td><td class=num>" + m.params.max_depth + "</td><td class=num>" + m.params.min_samples_leaf +
+      "</td><td class=num>" + (m.params.max_features == null ? "—" : m.params.max_features) +
       "</td><td class=num>" + MLL.pct(m.score) + "</td></tr>").join("");
   }
 
