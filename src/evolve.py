@@ -126,6 +126,7 @@ def evolve(
     seed: int = SEED,
     scorer: Callable | None = None,
     on_generation: Callable[[int, pd.DataFrame], None] | None = None,
+    settings_scorer: Callable[[Settings], float] | None = None,
 ) -> pd.DataFrame:
     """Run the loop and return a log with one row per model per generation.
 
@@ -137,6 +138,8 @@ def evolve(
     a child that happens to repeat earlier settings reuses its score. That is
     why the best score can never go down from one generation to the next.
     `scorer(model, split)` defaults to src.evaluate.evaluate.
+    `settings_scorer(settings)`, if given, replaces both: notebook 03 uses it to
+    count every model the loop asks for against a shared budget.
     """
     if not 0 < keep < population:
         raise ValueError("keep must be at least 1 and smaller than population")
@@ -156,7 +159,7 @@ def evolve(
         for s in current:
             new = s not in scores
             if new:
-                scores[s] = float(score_model(make_model(s, seed), split))
+                scores[s] = float(settings_scorer(s) if settings_scorer else score_model(make_model(s, seed), split))
             gen_rows.append({"generation": gen, "score": scores[s], "new": new, "label": s.label(), **s.as_dict(), "_s": s})
         gen_rows.sort(key=lambda r: r["score"], reverse=True)
         for rank, r in enumerate(gen_rows, 1):

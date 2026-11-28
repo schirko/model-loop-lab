@@ -173,6 +173,10 @@ It never writes `scott\index.html` or `scott\styles.css`; the portfolio project 
 
 **The evolution loop (`src/evolve.py`).** A model's settings are five "genes": model type (decision tree, random forest, extra trees), number of trees, maximum depth, minimum leaf size and feature share, 5,670 combinations in all (`SEARCH_SPACE`). Generation 1 is ten random settings. Each generation every model is scored with `evaluate()`, the best three survive unchanged, and seven children are made by `mutate()`, which moves one setting one step to a neighboring value (or switches the model type). Scores are cached by settings, so survivors are never retrained and the best score can never fall; 20 generations train at most 143 models. `generation_summary()` gives best, median and worst per generation, `best_settings()` returns the top model's settings (also from a saved CSV), `models_tried()` lists each distinct model once, and `to_web()` writes the site's `evolution.json`. One seed (42) makes the whole run repeatable.
 
+**The search race (`src/race.py`).** Three searchers over the same `SEARCH_SPACE`: random guessing (`run_random`), the evolution loop (`run_evolution`, which calls `evolve()` with its `settings_scorer` hook), and Optuna's default TPE sampler (`run_optuna`). A `Tracker` gives each run its budget (default 50 distinct models); asking again for settings already tried is free. Every model uses `random_state=SEED`, so one score cache is shared by all runs and each model is trained once in the whole race. `race()` runs every method with every seed (42, 1, 2, 3, 4) and returns one row per model tried; `best_curves()`, `summarize()` and `to_web()` turn that into the notebook's tables and `search_compare.json`. With the same seed, random guessing and the loop share their first ten models by design.
+
+**The collapse loop (`src/collapse.py`).** `Generator` fits one Gaussian mixture per cover type (up to 10 components, full covariance, on standardized features) and samples made-up plots, rounding the yes/no columns back to 0 or 1. `collapse_loop()` trains notebook 02's winner on generation 0 (real plots), then each generation fits a generator on the previous generation's training plots and trains on 15,000 made-up plots; `keep_real=0.5` replaces half with real plots drawn fresh each generation. It logs accuracy on the real held-out plots, diversity (spread of the ten measured features relative to the real data), elevation statistics and histogram, and recall per cover type. `to_web()` writes `collapse.json`, including `with_real_accuracy`.
+
 **Charts.** Notebooks save charts with `save_web_chart(fig, name)` from `src/web_results.py` (150 dpi PNG, white background, site colors `SPRUCE`, `GRAY`, `AMBER`). The overview, the findings and the presentation all use these same files.
 
 **Pages.** Plain HTML in `site/`. Every page carries, as the portfolio requires: the noindex meta tag, `/scott/backbar.css`, the four favicon links, and the `sx-backbar` block as the first thing in `<body>` with the crumb "Model Loop Lab". All links use absolute `/scott/` paths.
@@ -187,8 +191,8 @@ It never writes `scott\index.html` or `scott\styles.css`; the portfolio project 
 |---|---|---|
 | `baseline.json` | overview, The loop works | `label`, `score`, `train_score`, `held_out_plots`, `training_plots`, `tree_depth`, `tree_leaves`, `seed`, `recorded` |
 | `evolution.json` | overview, The loop works | `baseline {label, score}`, `generations [{gen, best, median, worst, top [{model, params, score}]}]` |
-| `search_compare.json` | The loop works | `trials`, `evolution`, `optuna`, `random` (best-so-far accuracy after each model tried) |
-| `collapse.json` | overview, Where loops break | `generations [{gen, real_test_accuracy, diversity, elevation_hist {bins, counts}}]` |
+| `search_compare.json` | The loop works | `trials` (budget), `seeds`, `evolution`, `optuna`, `random` (median best-so-far accuracy after each model tried), `<method>_runs [{seed, best, tried}]` |
+| `collapse.json` | overview, Where loops break | `classifier`, `generations [{gen, real_test_accuracy, with_real_accuracy, diversity, elevation_hist {bins, counts}}]` |
 
 `tests/test_site_pages.py` checks these shapes, so a notebook that writes a bad file fails the tests.
 
@@ -214,6 +218,16 @@ One seed (42) drives every random step, so rerunning a notebook gives the same n
 ## Part 4. Development log
 
 Newest first. Every addition, removal or change goes here.
+
+### 2026-11-27: E-011 and E-013 code, notebooks 03 and 04 written
+
+**Added:** `src/race.py` and `tests/test_race.py` (8 tests: a repeat costs nothing, the budget stops a run, the shared cache trains each model once, every method and seed runs, random and Optuna spend the whole budget, best-so-far never falls, curves fill to the budget, summary and site format). `src/collapse.py` and `tests/test_collapse.py` (8 tests: yes/no and measured columns, the generator's made-up plots have the right shape and 0/1 columns, different seeds give different plots, diversity is 1.0 on real data, the elevation histogram counts every plot, one log row per generation, generation 0 matches with or without real data, the site format). Suite now 76.
+**Changed:** `src/evolve.py`: `evolve()` takes an optional `settings_scorer(settings)`, used by the race to count every model against a budget (notebook 02's results are unchanged).
+**Added:** `scripts/make_nb_03.py` and `notebooks/03_search_race.ipynb` Steps 1–7 (setup, rules and a budget check, the race with progress lines and `results/race_log.csv`, final scores and `race_finals.png`, best-so-far curves and `race_curves.png`, models needed to match notebook 02, `search_compare.json`). `scripts/make_nb_04.py` and `notebooks/04_model_collapse.ipynb` Steps 1–8 (setup with notebook 02's winner as the classifier, what one generator makes with `collapse_generator.png`, the collapse loop and `results/collapse_log.csv`, the half-real run and `results/collapse_log_half_real.csv`, `collapse_accuracy.png`, `collapse_elevation.png`, `collapse_recall.png`, `collapse.json`).
+**Design changes from the original plan:** the race budget is 50 models with five seeds each, not one run of 200 (notebook 02 showed one seed is luck, and 15 runs of 50 take about 20 minutes where 3 runs of 200 would take over an hour). The collapse loop adds a half-real-data comparison run, and uses notebook 02's winner as the classifier.
+**Changed site:** The loop works: the race chart caption is written from the data (runs and budget), random guessing is drawn wider underneath the loop's line (they share their first ten models), and the generations chart drops its "Best"/"Median" end labels, which overlapped on the real run (the legend names the lines). Where loops break: the accuracy chart adds a dotted "Half real data kept" line when the data has it; the step text now says generation 0 trains on real plots and each generation makes 15,000 plots.
+**Checked:** both notebooks run top to bottom on stand-in data (smaller budget and fewer trees), and the two pages render with the stand-in results.
+**Left:** the real runs on the PC, then the notes (E-012, E-014).
 
 ### 2026-11-25: E-025 done (notebook 02 finished) and E-035 portfolio screenshot
 

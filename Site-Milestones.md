@@ -41,8 +41,8 @@ The four notebooks are the heart of the project. Each milestone from M1 to M4 de
 | M0 | Project setup and front end | Done | E-001 to E-006 |
 | M1 | Notebook 01: data and baseline | Done (baseline 77.2%) | E-007, E-008, E-022 to E-024 |
 | M2 | Notebook 02: the evolution loop | Done (best 87.3%, +10.1 points) | E-009, E-010, E-025 |
-| M3 | Notebook 03: racing Optuna and random guessing | Planned | E-011, E-012, E-021 |
-| M4 | Notebook 04: model collapse | Planned | E-013, E-014 |
+| M3 | Notebook 03: racing Optuna and random guessing | In progress (written; real run pending) | E-011, E-012, E-021 |
+| M4 | Notebook 04: model collapse | In progress (written; real run pending) | E-013, E-014 |
 | M5 | Notebooks published as site pages | Done early: every run notebook is published by the build (E-015) | E-015 |
 | M6 | Publish and add the portfolio card | In progress (live with sample data) | E-016, E-017, E-020 |
 | M7 | Live "run more generations" demo on the VPS (optional) | Planned | E-018 |
@@ -92,7 +92,7 @@ The four notebooks are the heart of the project. Each milestone from M1 to M4 de
 **Why:** Improvement only matters if it beats simpler options. This is also where the "What it means" notes get written from real numbers.
 
 **Plan:**
-- `03_search_race.ipynb` gives all three methods the same 200-model budget
+- `03_search_race.ipynb` gives all three methods the same budget of 50 models, five runs (seeds) each, so luck shows up as spread instead of deciding the result
 - Write `results/web/search_compare.json`
 - Replace the "Written from the real run" placeholders on The loop works page
 
@@ -144,6 +144,7 @@ A "The story, as a presentation" section on the project's overview page shows th
 
 | Date | Change |
 |---|---|
+| 2026-11-27 | M3 and M4 started: notebooks 03 and 04 written and tested on stand-in data. |
 | 2026-11-25 | M2 done: notebook 02 finished and published (E-025). Portfolio screenshot retaken (E-035). The card can say Live once notebooks 03 and 04 replace the last sample data (M3, M4) and the deck covers them. |
 | 2026-11-24 | M2: notebook 02's full run done (E-010). The loop beat the baseline by 10.1 points but levelled off at generation 3. |
 | 2026-11-20 | M2 started: the evolution loop (`src/evolve.py`) and notebook 02 Steps 1–4 (E-009). |

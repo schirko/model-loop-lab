@@ -16,8 +16,8 @@ The working list for this project, maintained by Claude.
 |---|---|---|---|---|
 | 01 | `01_data_and_baseline.ipynb` | What does the data look like, and how good is a plain model? | M1 | Done: baseline 77.2% |
 | 02 | `02_evolution_loop.ipynb` | Can a program find better models on its own? | M2 | Done: best 87.3%; forests won; rare types lag |
-| 03 | `03_search_race.ipynb` | Does the loop beat Optuna and random guessing? | M3 | Planned |
-| 04 | `04_model_collapse.ipynb` | What happens when models learn only from other models? | M4 | Planned |
+| 03 | `03_search_race.ipynb` | Does the loop beat Optuna and random guessing? | M3 | In progress: written, real run pending |
+| 04 | `04_model_collapse.ipynb` | What happens when models learn only from other models? | M4 | In progress: written, real run pending |
 
 Every notebook follows the same layout for each step: what we're looking for, the code, its result, then how to read it, what it means, and what's next and why.
 
@@ -58,15 +58,15 @@ All required items done. One optional idea:
 
 | ID | Enhancement | Priority | Status |
 |---|---|---|---|
-| E-011 | Race the loop, Optuna and random guessing on the same 200-model budget; write `results/web/search_compare.json` | P2 | Open |
-| E-012 | Write the "What it means" notes on The loop works page from the real results | P2 | Open |
+| E-011 | Race the loop, Optuna and random guessing: 50-model budget, five seeds each (`src/race.py`, 8 tests); notebook 03 Steps 1–7 with two charts and `search_compare.json`. **Left:** the run on the PC | P1 | In progress |
+| E-012 | "What it means" notes for notebook 03 and the race chart on The loop works, from the real run | P1 | Open |
 
 ### Notebook 04: Model collapse
 
 | ID | Enhancement | Priority | Status |
 |---|---|---|---|
-| E-013 | `src/collapse.py`: Gaussian mixture generator, 10 generations, with pytest tests | P2 | Open |
-| E-014 | Run the collapse loop in notebook 04, write `results/web/collapse.json`, and the "What it means" notes on Where loops break | P2 | Open |
+| E-013 | `src/collapse.py`: Gaussian mixture generator, 10 generations, made-up-only and half-real runs, 8 tests; notebook 04 Steps 1–8 with four charts and `collapse.json`. **Left:** the run on the PC | P1 | In progress |
+| E-014 | "What it means" notes for notebook 04 and Where loops break, from the real run | P1 | Open |
 
 ### Site and project
 
@@ -112,6 +112,7 @@ All required items done. One optional idea:
 
 | Date | Change |
 |---|---|
+| 2026-11-27 | E-011 and E-013 written: notebooks 03 and 04, `src/race.py`, `src/collapse.py`, 16 tests (suite 76). The race uses a 50-model budget with five seeds instead of one 200-model run. |
 | 2026-11-25 | E-025 done: notebook 02 finished. Winner 637 mistakes vs 1,141; Douglas-fir +26 points; Aspen 51%; Cottonwood/willow down; training gap 22.8 → 12.7 points. E-035: portfolio screenshot retaken. **To reach Live:** E-026 (02 slides), E-011/E-012 (notebook 03), E-013/E-014 (notebook 04), then E-021. |
 | 2026-11-24 | E-010 done: notebook 02's full run. Best 87.26% (+10.1 points over the baseline), reached in generation 3 and never beaten; only 38 models trained because the loop kept repeating settings. |
 | 2026-11-20 | B-008 found and fixed: E-010's files had reverted on the PC; rewritten and verified. |

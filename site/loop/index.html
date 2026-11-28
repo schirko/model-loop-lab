@@ -69,8 +69,8 @@
       <h2>Is the loop better than guessing?</h2>
       <span class="mll-pending" data-sample-for="search_compare" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Sample data</span>
     </div>
-    <div class="mll-chart" id="chart-compare" role="img" aria-label="Line chart of best accuracy found so far by three search methods over 200 models tried"></div>
-    <p class="mll-chart-caption">Best accuracy found so far, after each model tried. All three methods get the same budget of 200 models.</p>
+    <div class="mll-chart" id="chart-compare" role="img" aria-label="Line chart of best accuracy found so far by three search methods, model by model"></div>
+    <p class="mll-chart-caption" id="cap-compare">Best accuracy found so far, after each model tried. All three methods get the same budget of models.</p>
     <div class="mll-notes">
       <div><h3>What we're looking for</h3><p>Which method finds a good model with the fewest tries. Trying models costs time and computing power, so getting there sooner matters.</p></div>
       <div><h3>How to read it</h3><p>Lines only go up or stay flat, because each shows the best result found so far. A line that climbs earlier found good settings faster. Where the lines end shows how good each method's final pick was.</p></div>
@@ -136,8 +136,7 @@
       yaxis: { title: { text: "Accuracy on held-out plots" }, tickformat: ".0%" },
       showlegend: true,
       annotations: [
-        { x: last, y: best[best.length - 1], text: "Best", xanchor: "left", xshift: 10, showarrow: false, font: { color: ink } },
-        { x: last, y: med[med.length - 1], text: "Median", xanchor: "left", xshift: 10, showarrow: false, font: { color: ink } },
+        // Best and median end within a point of each other on the real run, so the legend names them instead of end labels.
         { x: last, y: evo.baseline.score, text: "Starting model", xanchor: "left", xshift: 10, showarrow: false, font: { color: ink } },
       ],
     });
@@ -156,12 +155,19 @@
       ["Optuna", cmp.optuna, "--series-2"],
       ["Random guessing", cmp.random, "--series-3"],
     ];
-    const traces = series.map(([name, y, v]) => ({ x: t, y: y, name: name, mode: "lines", line: { width: 2, color: MLL.css(v), shape: "hv" }, hovertemplate: "%{y:.1%}" }));
+    // Random guessing is drawn first and wider: it shares its first ten models with the loop, so where the two match both stay visible.
+    const traces = series.reverse().map(([name, y, v]) => ({ x: t, y: y, name: name, mode: "lines", line: { width: name === "Random guessing" ? 5 : 2, color: MLL.css(v), shape: "hv" }, hovertemplate: "%{y:.1%}" }));
     const layout = MLL.layout({
       xaxis: { title: { text: "Models tried" }, range: [0, t.length + 4] },
       yaxis: { title: { text: "Best accuracy so far" }, tickformat: ".0%" },
+      legend: { traceorder: "reversed" },
     });
     MLL.draw("chart-compare", traces, layout);
+    const runs = cmp.seeds ? cmp.seeds.length : 1;
+    document.getElementById("cap-compare").textContent =
+      "Best accuracy found so far, after each model tried" +
+      (runs > 1 ? ": the middle (median) of " + runs + " runs per method, each run with a different random seed. " : ". ") +
+      "All three methods get the same budget of " + cmp.trials + " models.";
   }
 
   function fillTable(n) {

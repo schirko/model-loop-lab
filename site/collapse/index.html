@@ -42,11 +42,11 @@
     <p class="mll-lede">Some AI models are now trained partly on text and data written by earlier models. This experiment shrinks that idea down to forest data: each generation learns only from what the previous generation made up, never from the real plots again.</p>
     <ol class="mll-steps">
       <li><strong>Learn</strong><span>A generator model learns the shape of the forest data.</span></li>
-      <li><strong>Make up data</strong><span>It writes 20,000 new, synthetic forest plots.</span></li>
+      <li><strong>Make up data</strong><span>It writes 15,000 new, made-up forest plots, as many as the real training set.</span></li>
       <li><strong>Test</strong><span>A classifier trains on those synthetic plots and is scored on real ones it never saw.</span></li>
       <li><strong>Hand off</strong><span>The next generator learns from the synthetic plots only.</span></li>
     </ol>
-    <p class="mll-repeat">Then back to step 1, for 10 generations. Generation 0 learns from the real data, every later one from the one before it.</p>
+    <p class="mll-repeat">Then back to step 1, for 10 generations. Generation 0's classifier trains on the real plots; every later generation sees only made-up plots. A second run keeps half real plots in every generation, for comparison.</p>
   </section>
 
   <section>
@@ -58,7 +58,7 @@
     <p class="mll-chart-caption" id="cap-accuracy">Accuracy on real held-out plots, by generation.</p>
     <div class="mll-notes">
       <div><h3>What we're looking for</h3><p>Whether learning from made-up data costs anything, and how quickly the cost adds up from one generation to the next.</p></div>
-      <div><h3>How to read it</h3><p>Generation 0 trained on synthetic data copied from the real forest. Each later point is one more copy of a copy. A falling line means each copy knows the real forest less well.</p></div>
+      <div><h3>How to read it</h3><p>Generation 0 trained on the real plots. Each later point is one more copy of a copy. A falling line means each copy knows the real forest less well. The second line keeps half real plots in every generation.</p></div>
       <div><h3>What it means</h3><p class="mll-wait">Written from the real run in milestone 4.</p></div>
       <div><h3>What's next and why</h3><p>Accuracy shows that something is lost. The next chart shows what is lost: the variety in the data.</p></div>
     </div>
@@ -134,9 +134,23 @@
   function drawAccuracy() {
     const y = G.map((d) => d.real_test_accuracy);
     single("chart-accuracy", y, "Accuracy", "Accuracy on real plots", ".1%", MLL.pct(y[y.length - 1]));
+    if (G[0].with_real_accuracy !== undefined) {
+      const y2 = G.map((d) => d.with_real_accuracy), c2 = MLL.css("--series-3");
+      const el = document.getElementById("chart-accuracy");
+      Plotly.addTraces(el, [{
+        x: gens, y: y2, name: "Half real data kept", mode: "lines+markers",
+        line: { width: 2, color: c2, dash: "dot" },
+        marker: { size: 7, color: c2, line: { width: 2, color: MLL.css("--surface-raised") } },
+        hovertemplate: "Half real, generation %{x}: %{y:.1%}<extra></extra>",
+      }]);
+      Plotly.restyle(el, { name: "Made-up data only" }, [0]);
+      Plotly.relayout(el, { showlegend: true, legend: { orientation: "h", x: 0, y: 1.12 },
+        "annotations[1]": { x: last, y: y2[y2.length - 1], text: MLL.pct(y2[y2.length - 1]), xanchor: "left", xshift: 10, showarrow: false, font: { color: MLL.css("--ink-2") } } });
+    }
     document.getElementById("cap-accuracy").textContent =
       "Accuracy on real held-out plots, by generation. It goes from " + MLL.pct(y[0]) + " at generation 0 to " +
-      MLL.pct(y[y.length - 1]) + " at generation " + last + ".";
+      MLL.pct(y[y.length - 1]) + " at generation " + last + " when only made-up data is used" +
+      (G[0].with_real_accuracy !== undefined ? ", and to " + MLL.pct(G[G.length - 1].with_real_accuracy) + " when half the plots are real." : ".");
   }
   function drawDiversity() {
     const y = G.map((d) => d.diversity);
