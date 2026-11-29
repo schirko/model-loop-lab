@@ -5,7 +5,8 @@
 // below comes from a notebook step named on its slide. The deck grows as each
 // notebook is finished; slides for notebooks 02 to 04 are added from their results.
 //
-// Run:  node presentation/build_deck.js   (then python presentation/make_formats.py)
+// Run:  npm ci (once, in presentation/), then node presentation/build_deck.js,
+//       then .venv\Scripts\python presentation/make_formats.py. See Disaster-Recovery.md, Section 8.
 
 const path = require("path");
 const pptxgen = require("pptxgenjs");
@@ -324,7 +325,7 @@ pres.addSection({ title: "Still to come" });
 
 // ---------- Write ----------
 (async () => {
-  const { applyTheme } = require(process.env.PPTX_SKILL + "/scripts/apply_theme.js");
+  const { applyTheme } = require("./theme.js");
   require("fs").mkdirSync(path.dirname(OUT), { recursive: true });
   await pres.writeFile({ fileName: OUT });
   await applyTheme(OUT, THEME);

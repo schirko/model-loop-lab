@@ -3,7 +3,7 @@
 This guide records everything needed to rebuild Model Loop Lab from nothing, and every addition, removal or change made along the way. Claude updates it at the end of every work item.
 
 - **Part 1** lists the accounts, tools and outside services the project depends on.
-- **Part 2** is the from-scratch rebuild, in order.
+- **Part 2** points to `Disaster-Recovery.md`, the complete, current rebuild and recovery runbook.
 - **Part 3** explains how the pieces fit together.
 - **Part 4** is the development log, newest entry first.
 
@@ -27,8 +27,10 @@ No database, Render or Neon account is needed. The site is static files only.
 |---|---|---|
 | Windows PC | | Development machine |
 | PyCharm | | Editor, terminal and Jupyter notebooks |
-| Python | 3.14 (project `.venv`) | Analysis, tests and the build script |
+| Python | 3.14.7 (project `.venv`; packages pinned in `requirements.txt` and `requirements-lock.txt`) | Analysis, tests and the build script |
 | Git | | Version control |
+| Node.js | 22 LTS (packages pinned in `presentation/package.json`) | Presentation deck and portfolio screenshot |
+| LibreOffice, Poppler | 24.2, 24.02 | Presentation PDF and slide images |
 
 ### Outside services the pages load
 
@@ -47,108 +49,9 @@ No database, Render or Neon account is needed. The site is static files only.
 
 ## Part 2. Rebuild from scratch
 
-Follow these in order. Each step says which milestone added it.
+The full rebuild, from a new PC to a republished site, is in **`Disaster-Recovery.md`** at the project root: what exists and where, every file in the project, tools and pinned versions, step-by-step recovery for each kind of loss, what the VPS must serve, and the numbers that prove a rebuild worked. It is kept current with every work item, and `tests/test_recovery_docs.py` fails if it falls behind (a new file not listed, or a package not pinned).
 
-### Step 1. Create the project (M0)
-
-1. In PyCharm, create a new project at `B:\Development\Python\model-loop-lab` with a new `.venv` virtual environment.
-2. On GitHub, create the repository `schirko/model-loop-lab`.
-3. In the PyCharm terminal:
-
-```
-git init
-git branch -M master
-git remote add origin https://github.com/schirko/model-loop-lab.git
-```
-
-### Step 2. Add the project files (M0)
-
-Create this layout:
-
-```
-model-loop-lab/
-├── site/                         the published website (source)
-│   ├── index.html                overview page
-│   ├── loop/index.html           The loop works
-│   ├── collapse/index.html       Where loops break
-│   ├── notebooks/index.html      notebook list
-│   ├── assets/site.css           page styles (never styles .sx- classes)
-│   ├── assets/charts.js          shared chart helpers (MLL.*)
-│   └── data/*.json               chart data: sample until real results replace it
-├── scripts/build_site.py         publishes site/ into the portfolio folder
-├── scripts/make_nb_01.py         regenerates notebook 01 from code
-├── scripts/make_nb_02.py         regenerates notebook 02 from code
-├── tests/                        pytest tests
-├── notebooks/                    the four project notebooks
-│   ├── 01_data_and_baseline.ipynb  data, sample, split, scoring, baseline (M1)
-│   └── 02_evolution_loop.ipynb     the evolution loop (M2)
-├── src/                          shared Python code
-│   ├── __init__.py               makes src importable (from src.evaluate import ...)
-│   ├── evaluate.py               data loading, sample, split and scoring (M1)
-│   ├── evolve.py                 the evolution loop (M2)
-│   └── web_results.py            save_web_result(): notebooks save results for the site
-├── results/web/                  real results written by notebooks: *.json data, images/*.png charts
-├── data/                         downloaded data, not committed
-├── .env.example                  copy to .env and set SITE_DIR
-├── .gitignore
-├── pytest.ini
-├── requirements.txt
-├── presentation/
-│   ├── build_deck.js             builds the deck as a PowerPoint (pptxgenjs)
-│   ├── make_formats.py           makes the PDF, slide PNGs, zip, web page and cover from it
-│   └── assets/                   images the deck uses (confusion chart)
-├── docs/
-│   ├── FINDINGS.md               every conclusion so far; published as docs/FINDINGS.html
-│   └── PRESENTATION_PLAN.md       slide-by-slide plan for the M8 presentation
-├── Site-Milestones.md
-├── Enhancements-and-Bugs.md
-└── Beginning-End-Development-Guide.md
-```
-
-### Step 3. Install packages and set the publish folder (M0)
-
-Always call this project's own Python by its path, `.venv\Scripts\python`. On this PC a plain `python` can resolve to another project's environment even when the prompt shows `(.venv)` (bug B-006).
-
-```
-.venv\Scripts\python -m pip install -r requirements.txt
-copy .env.example .env
-```
-
-`.env` holds `SITE_DIR=B:\Development\Python\Schirko\scott\model-loop-lab`. The build script refuses any folder that does not end in `model-loop-lab`, so it can never clear the wrong folder.
-
-### Step 4. Test, build and preview (M0)
-
-```
-.venv\Scripts\python -m pytest
-.venv\Scripts\python scripts/build_site.py
-```
-
-To preview, serve the Schirko folder so the `/scott/...` paths resolve, then open http://localhost:8000/scott/model-loop-lab/ in a browser:
-
-```
-cd B:\Development\Python\Schirko
-python -m http.server 8000
-```
-
-### Step 5. Commit and publish (M0, then after every item)
-
-Project repo, from `B:\Development\Python\model-loop-lab`:
-
-```
-git add .
-git commit -m "Describe the change"
-git push -u origin master
-```
-
-Portfolio repo, from `B:\Development\Python\Schirko`, then redeploy in Coolify:
-
-```
-git add scott
-git commit -m "Publish Model Loop Lab project page"
-git push
-```
-
-Never edit `scott/index.html` (the portfolio page). Send card details to the portfolio session instead.
+It replaced the earlier step list here on 2026-11-28 (E-036), which had fallen out of date (it listed only notebooks 01 and 02 and used `copy` instead of PowerShell's `Copy-Item`).
 
 ---
 
@@ -169,7 +72,7 @@ It never writes `scott\index.html` or `scott\styles.css`; the portfolio project 
 
 **The overview page** follows the Life Expectancy and Meat Price Explorer pages: a label line, title, lede and buttons; four stat cards; the hero chart; "The project in plain English"; "Key findings so far" as one card per finding with its notebook step; the notebook charts with captions; "Words used on this page"; "How it was done" as numbered steps; "The analysis, step by step" as one numbered card per notebook (linked once published); and "More". It shows real results only. A test checks that it quotes the same baseline as `results/web/baseline.json`, and another that it carries no sample numbers. The two experiment pages keep their tagged sample charts until notebooks 02 to 04 replace them.
 
-**The presentation.** `presentation/build_deck.js` builds the deck as a native PowerPoint (editable text and charts, speaker notes on every slide) following `docs/PRESENTATION_PLAN.md`. `presentation/make_formats.py` turns that one file into everything published in `site/presentation/`: the `.pptx`, a PDF, every slide as a PNG (zipped), a single-file web page with slide controls and speaker notes that works offline, `cover.png`, and `deck.json` (slide count and file sizes). The overview's "The story, as a presentation" section links them, and a test checks its slide count and sizes against `deck.json`. Rebuilding needs Node with `pptxgenjs`, LibreOffice and Poppler, so Claude rebuilds it as each notebook's slides are added; the published files are committed with the site.
+**The presentation.** `presentation/build_deck.js` builds the deck as a native PowerPoint (editable text and charts, speaker notes on every slide) following `docs/PRESENTATION_PLAN.md`. `presentation/make_formats.py` turns that one file into everything published in `site/presentation/`: the `.pptx`, a PDF, every slide as a PNG (zipped), a single-file web page with slide controls and speaker notes that works offline, `cover.png`, and `deck.json` (slide count and file sizes). The overview's "The story, as a presentation" section links them, and a test checks its slide count and sizes against `deck.json`. Rebuilding needs Node (packages pinned in `presentation/package.json`), LibreOffice and Poppler; `presentation/theme.js` writes the deck's colors into the PowerPoint theme, so nothing outside the project is needed (Disaster-Recovery.md, Section 8). Claude rebuilds it as each notebook's slides are added; the published files are committed with the site.
 
 **The evolution loop (`src/evolve.py`).** A model's settings are five "genes": model type (decision tree, random forest, extra trees), number of trees, maximum depth, minimum leaf size and feature share, 5,670 combinations in all (`SEARCH_SPACE`). Generation 1 is ten random settings. Each generation every model is scored with `evaluate()`, the best three survive unchanged, and seven children are made by `mutate()`, which moves one setting one step to a neighboring value (or switches the model type). Scores are cached by settings, so survivors are never retrained and the best score can never fall; 20 generations train at most 143 models. `generation_summary()` gives best, median and worst per generation, `best_settings()` returns the top model's settings (also from a saved CSV), `models_tried()` lists each distinct model once, and `to_web()` writes the site's `evolution.json`. One seed (42) makes the whole run repeatable.
 
@@ -218,6 +121,13 @@ One seed (42) drives every random step, so rerunning a notebook gives the same n
 ## Part 4. Development log
 
 Newest first. Every addition, removal or change goes here.
+
+### 2026-11-28: E-036 disaster recovery
+
+**Why:** Scott asked whether the project could be completely re-created from scratch. It could not reliably: Part 2's step list had fallen behind (notebooks 03 and 04, `src/race.py`, `src/collapse.py` and the screenshot script were missing), package versions were not pinned, and the presentation build loaded a theme helper from Claude's own workspace, outside the project.
+**Added:** `Disaster-Recovery.md` (what exists and where, every project file, rebuilding a PC, republishing the site, re-creating results, what the VPS must serve, rebuilding the presentation and screenshot, the portfolio card text, and the numbers to check). `requirements-lock.txt` (all 74 packages in the working `.venv`, read from the PC) and `requirements-presentation.txt` (`python-pptx==1.0.2`). `presentation/theme.js`, the project's own step that writes the deck's colors into the PowerPoint theme; a rebuilt deck's theme is byte-for-byte the same as before. `presentation/package.json` and `package-lock.json` (pptxgenjs 4.0.1, jszip 3.10.1, playwright 1.63.0, the two fonts, plotly basic 2.35.3). `tests/test_recovery_docs.py` (6 tests: every code, notebook, test, page and deck file is listed; root files listed; Python packages pinned; the lock covers the direct packages; Node packages pinned; the deck loads nothing from outside the project).
+**Changed:** `requirements.txt` pinned with `==` to the PC's versions, and `scipy` listed directly. `presentation/build_deck.js` uses `./theme.js` instead of the `PPTX_SKILL` path. `scripts/portfolio_screenshot.js` loads its packages from `presentation/node_modules`. `.gitignore` ignores `presentation/node_modules/`. Part 1 of this guide lists tool versions; Part 2 now points to `Disaster-Recovery.md`. `README.md` lists the new document.
+**Standing rule:** every work item updates `Disaster-Recovery.md` in the same change when it adds, removes or changes a file, package, tool or published page.
 
 ### 2026-11-27: E-011 and E-013 code, notebooks 03 and 04 written
 

@@ -1,14 +1,21 @@
-# Analysis (milestones 1-4)
-pandas
-numpy
-scikit-learn
-optuna
-matplotlib
+# Model Loop Lab: Python packages, pinned to the versions every published result was made with.
+# Python 3.14.7. Install into the project's own .venv:
+#   .venv\Scripts\python -m pip install -r requirements.txt
+# requirements-lock.txt lists every package in that .venv (including the ones these pull in),
+# for an exact rebuild. Update both files whenever a package is added or upgraded.
 
-# Notebooks in PyCharm
-ipykernel
-nbconvert
-markdown
+# Analysis (notebooks 01 to 04)
+pandas==3.1.1
+numpy==2.5.5
+scikit-learn==1.9.1
+scipy==1.18.1
+optuna==5.1.0
+matplotlib==3.11.2
+
+# Notebooks in PyCharm, and publishing them as web pages
+ipykernel==7.4.0
+nbconvert==7.17.2
+markdown==3.11.3
 
 # Tests
-pytest
+pytest==9.2.0

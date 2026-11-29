@@ -9,7 +9,8 @@ Output, in site/presentation/ (the build publishes this folder with the site):
     cover.png                          the first slide, for the overview page thumbnail
     deck.json                          slide count and file sizes, read by the overview page
 
-Needs LibreOffice and Poppler (pdftoppm). Every format comes from the one .pptx,
+Needs LibreOffice and Poppler (pdftoppm) on PATH, and python-pptx
+(requirements-presentation.txt). See Disaster-Recovery.md, Section 8. Every format comes from the one .pptx,
 so they always match.
 
 Run from the project root:

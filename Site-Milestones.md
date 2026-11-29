@@ -4,6 +4,7 @@
 **Lives at:** `B:\Development\Python\model-loop-lab` (PyCharm) and https://github.com/schirko/model-loop-lab
 **Published at:** https://schirko.com/scott/model-loop-lab/ (through the Schirko repo)
 **Maintained by:** Claude, updated whenever a milestone starts, changes or finishes.
+**Recovery:** [`Disaster-Recovery.md`](Disaster-Recovery.md) re-creates every part of the project from scratch.
 
 ## The goal
 
@@ -144,6 +145,7 @@ A "The story, as a presentation" section on the project's overview page shows th
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | Disaster recovery added (E-036): `Disaster-Recovery.md` re-creates the whole project, site and card from scratch, and is updated with every item. |
 | 2026-11-27 | M3 and M4 started: notebooks 03 and 04 written and tested on stand-in data. |
 | 2026-11-25 | M2 done: notebook 02 finished and published (E-025). Portfolio screenshot retaken (E-035). The card can say Live once notebooks 03 and 04 replace the last sample data (M3, M4) and the deck covers them. |
 | 2026-11-24 | M2: notebook 02's full run done (E-010). The loop beat the baseline by 10.1 points but levelled off at generation 3. |

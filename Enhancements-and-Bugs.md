@@ -9,6 +9,7 @@ The working list for this project, maintained by Claude.
 **Priority:** P1 needed now · P2 needed to finish its notebook or milestone · P3 nice to have
 **Status:** Open · In progress · Done · Won't do
 **Testing rule:** any Python written for an enhancement gets pytest tests in `tests/`, and `python -m pytest` must pass before it is marked Done.
+**Recovery rule:** any item that adds, removes or changes a file, package, tool or published page updates `Disaster-Recovery.md` in the same change; `tests/test_recovery_docs.py` enforces the file list and pinned packages.
 
 ## Notebooks
 
@@ -90,6 +91,7 @@ All required items done. One optional idea:
 | E-006 | First commit and push of the project repo (`master` branch, `.idea` untracked) | Project | 2026-11-15 |
 | E-016 | Portfolio screenshot `model-loop-lab.png` (made by the portfolio session) | Site | 2026-11-15 |
 | E-017 | Portfolio card added, status "In progress" (made by the portfolio session) | Site | 2026-11-15 |
+| E-036 | Disaster recovery: `Disaster-Recovery.md`, pinned packages (`requirements.txt`, `requirements-lock.txt`, `requirements-presentation.txt`, `presentation/package.json`), the deck's theme step moved into the project (`presentation/theme.js`), 6 recovery tests | Project | 2026-11-28 |
 | E-035 | Portfolio card screenshot retaken from the current overview: 800 × 450, real fonts, no scrollbar strip on the right (`scripts/portfolio_screenshot.js`) | Site | 2026-11-25 |
 | E-025 | Notebook 02 Steps 8–10 and "Notebook 02 in short": every model by type (`winning_settings.png`), winner vs plain tree by cover type (`winner_vs_baseline.png`), training vs held-out gap (`train_vs_heldout.png`); `best_settings()`, `models_tried()`, `train_and_test_scores()` with 4 tests; overview, Notebooks page and FINDINGS updated (findings 9–11) | Notebook 02 | 2026-11-25 |
 | E-010 | Notebook 02 Steps 5–7: full 20-generation run (1.3 minutes, 38 models), `results/evolution_log.csv`, generations table and chart, `results/web/evolution.json`; notes written from the real run (best 87.26%, +10.1 points, flat from generation 3); loop page, overview and FINDINGS updated | Notebook 02 | 2026-11-24 |
@@ -112,6 +114,7 @@ All required items done. One optional idea:
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | E-036 done: `Disaster-Recovery.md` and the recovery rule. Notebooks 03 and 04 have been run on the PC; their notes (E-012, E-014) are next. |
 | 2026-11-27 | E-011 and E-013 written: notebooks 03 and 04, `src/race.py`, `src/collapse.py`, 16 tests (suite 76). The race uses a 50-model budget with five seeds instead of one 200-model run. |
 | 2026-11-25 | E-025 done: notebook 02 finished. Winner 637 mistakes vs 1,141; Douglas-fir +26 points; Aspen 51%; Cottonwood/willow down; training gap 22.8 → 12.7 points. E-035: portfolio screenshot retaken. **To reach Live:** E-026 (02 slides), E-011/E-012 (notebook 03), E-013/E-014 (notebook 04), then E-021. |
 | 2026-11-24 | E-010 done: notebook 02's full run. Best 87.26% (+10.1 points over the baseline), reached in generation 3 and never beaten; only 38 models trained because the loop kept repeating settings. |

@@ -1,11 +1,13 @@
 // Portfolio card screenshot (E-035): the overview at 1440 x 810, light mode, real fonts, no scrollbar.
 // Writes overview_full.png (2880 x 1620); resize to 800 x 450 for scott/images/screenshots/model-loop-lab.png.
 // Google Fonts is served from local npm copies so the shot works without internet access.
-const { chromium } = require('playwright');
+const path0 = require('path');
+// Node packages live in presentation/node_modules (npm install in presentation/, see package.json there).
+const nm = path0.join(__dirname, '..', 'presentation', 'node_modules');
+const { chromium } = require(path0.join(nm, 'playwright'));
 const path = require('path'), fs = require('fs');
 // Root folder holding scott/model-loop-lab/ as the build writes it (pass as first argument).
 const root = process.argv[2] || path.join(__dirname, "root");
-const nm = path.join(process.cwd(), "node_modules"); // npm install playwright @fontsource-variable/newsreader @fontsource/public-sans
 const fontCss = `
 @font-face{font-family:'Newsreader';font-weight:200 800;font-style:normal;src:url(/__f/nr.woff2) format('woff2');}
 @font-face{font-family:'Public Sans';font-weight:400;src:url(/__f/ps400.woff2) format('woff2');}

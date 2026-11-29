@@ -17,3 +17,6 @@ data/*
 
 # Working copy of the deck (the published copy is site/presentation/)
 presentation/out/
+
+# Node packages for the presentation and screenshot (npm install in presentation/)
+presentation/node_modules/
