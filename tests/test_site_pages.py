@@ -91,3 +91,18 @@ def test_overview_presentation_matches_the_deck():
     for name in ["cover.png", "model-loop-lab-story.pdf", "model-loop-lab-story.pptx",
                  "model-loop-lab-story.html", "model-loop-lab-story-slides.zip"]:
         assert (SITE / "presentation" / name).exists(), name
+
+
+def test_overview_quotes_the_saved_race_and_collapse():
+    """The overview's notebook 03 and 04 numbers must match the saved results, when they exist."""
+    web = SITE.parent / "results" / "web"
+    page = (SITE / "index.html").read_text(encoding="utf-8")
+    race, collapse = web / "search_compare.json", web / "collapse.json"
+    if not (race.exists() and collapse.exists()):
+        pytest.skip("notebooks 03 and 04 have not saved their results yet")
+    gens = json.loads(collapse.read_text(encoding="utf-8"))["generations"]
+    assert f"{gens[-1]['real_test_accuracy']:.1%}" in page
+    assert f"{gens[-1]['with_real_accuracy']:.1%}" in page
+    cmp = json.loads(race.read_text(encoding="utf-8"))
+    for method in ("evolution", "optuna", "random"):
+        assert f"{cmp[method][-1]:.2%}" in page, f"overview should quote {method}'s middle run {cmp[method][-1]:.2%}"

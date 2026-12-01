@@ -17,8 +17,8 @@ The working list for this project, maintained by Claude.
 |---|---|---|---|---|
 | 01 | `01_data_and_baseline.ipynb` | What does the data look like, and how good is a plain model? | M1 | Done: baseline 77.2% |
 | 02 | `02_evolution_loop.ipynb` | Can a program find better models on its own? | M2 | Done: best 87.3%; forests won; rare types lag |
-| 03 | `03_search_race.ipynb` | Does the loop beat Optuna and random guessing? | M3 | In progress: written, real run pending |
-| 04 | `04_model_collapse.ipynb` | What happens when models learn only from other models? | M4 | In progress: written, real run pending |
+| 03 | `03_search_race.ipynb` | Does the loop beat Optuna and random guessing? | M3 | Done: loop most reliable (middle run 87.20%); nothing beat 87.26% |
+| 04 | `04_model_collapse.ipynb` | What happens when models learn only from other models? | M4 | Done: 87.26% → 64.36% on made-up data; 81.04% with half real |
 
 Every notebook follows the same layout for each step: what we're looking for, the code, its result, then how to read it, what it means, and what's next and why.
 
@@ -57,23 +57,18 @@ All required items done. One optional idea:
 
 ### Notebook 03: Search race
 
-| ID | Enhancement | Priority | Status |
-|---|---|---|---|
-| E-011 | Race the loop, Optuna and random guessing: 50-model budget, five seeds each (`src/race.py`, 8 tests); notebook 03 Steps 1–7 with two charts and `search_compare.json`. **Left:** the run on the PC | P1 | In progress |
-| E-012 | "What it means" notes for notebook 03 and the race chart on The loop works, from the real run | P1 | Open |
+All done.
+
 
 ### Notebook 04: Model collapse
 
-| ID | Enhancement | Priority | Status |
-|---|---|---|---|
-| E-013 | `src/collapse.py`: Gaussian mixture generator, 10 generations, made-up-only and half-real runs, 8 tests; notebook 04 Steps 1–8 with four charts and `collapse.json`. **Left:** the run on the PC | P1 | In progress |
-| E-014 | "What it means" notes for notebook 04 and Where loops break, from the real run | P1 | Open |
+All done.
+
 
 ### Site and project
 
 | ID | Enhancement | Milestone | Priority | Status |
 |---|---|---|---|---|
-| E-021 | Change the portfolio card status from "In progress" once real results replace the sample data | M3 | P2 | Open |
 | E-018 | Live "run more generations" demo on the VPS | M7 | P3 | Open |
 | E-026 | Presentation: add each notebook's slides (plan slides 13 to 30) to `presentation/build_deck.js` when it is finished, then rerun `make_formats.py` | M2–M4 | P2 | Open |
 | E-030 | Every notebook saves its charts as PNG files for the site and the deck (done for notebook 01; repeat for 02 to 04) | M2–M4 | P2 | Open |
@@ -91,6 +86,11 @@ All required items done. One optional idea:
 | E-006 | First commit and push of the project repo (`master` branch, `.idea` untracked) | Project | 2026-11-15 |
 | E-016 | Portfolio screenshot `model-loop-lab.png` (made by the portfolio session) | Site | 2026-11-15 |
 | E-017 | Portfolio card added, status "In progress" (made by the portfolio session) | Site | 2026-11-15 |
+| E-021 | Portfolio card text and status changed to Live (text in Disaster-Recovery.md, Section 10, passed to the portfolio project by Scott); card screenshot retaken with the finished overview | Site | 2026-11-28 |
+| E-014 | Notebook 04 notes from the real run (Steps 2–7 and summary); Where loops break notes rewritten: the data did not narrow, what was lost is how features go together; overview, Notebooks page, FINDINGS 15–17 | Notebook 04 | 2026-11-28 |
+| E-013 | `src/collapse.py` (Gaussian mixture generator, made-up-only and half-real runs), 8 tests; notebook 04 Steps 1–8 with four charts and `collapse.json` | Notebook 04 | 2026-11-28 |
+| E-012 | Notebook 03 notes from the real run (Steps 3–6 and summary); race notes on The loop works; overview, Notebooks page, FINDINGS 12–14; a test that the overview quotes the saved race and collapse results | Notebook 03 | 2026-11-28 |
+| E-011 | `src/race.py` (50-model budget, five seeds, shared score cache), 8 tests; notebook 03 Steps 1–7 with two charts and `search_compare.json` | Notebook 03 | 2026-11-28 |
 | E-036 | Disaster recovery: `Disaster-Recovery.md`, pinned packages (`requirements.txt`, `requirements-lock.txt`, `requirements-presentation.txt`, `presentation/package.json`), the deck's theme step moved into the project (`presentation/theme.js`), 6 recovery tests | Project | 2026-11-28 |
 | E-035 | Portfolio card screenshot retaken from the current overview: 800 × 450, real fonts, no scrollbar strip on the right (`scripts/portfolio_screenshot.js`) | Site | 2026-11-25 |
 | E-025 | Notebook 02 Steps 8–10 and "Notebook 02 in short": every model by type (`winning_settings.png`), winner vs plain tree by cover type (`winner_vs_baseline.png`), training vs held-out gap (`train_vs_heldout.png`); `best_settings()`, `models_tried()`, `train_and_test_scores()` with 4 tests; overview, Notebooks page and FINDINGS updated (findings 9–11) | Notebook 02 | 2026-11-25 |
@@ -114,6 +114,7 @@ All required items done. One optional idea:
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | E-011 to E-014 done: notebooks 03 and 04 finished and published, notes written from the real runs, no sample data left on the site. E-021: card text for Live given to Scott; new card screenshot. |
 | 2026-11-28 | E-036 done: `Disaster-Recovery.md` and the recovery rule. Notebooks 03 and 04 have been run on the PC; their notes (E-012, E-014) are next. |
 | 2026-11-27 | E-011 and E-013 written: notebooks 03 and 04, `src/race.py`, `src/collapse.py`, 16 tests (suite 76). The race uses a 50-model budget with five seeds instead of one 200-model run. |
 | 2026-11-25 | E-025 done: notebook 02 finished. Winner 637 mistakes vs 1,141; Douglas-fir +26 points; Aspen 51%; Cottonwood/willow down; training gap 22.8 → 12.7 points. E-035: portfolio screenshot retaken. **To reach Live:** E-026 (02 slides), E-011/E-012 (notebook 03), E-013/E-014 (notebook 04), then E-021. |

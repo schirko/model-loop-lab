@@ -2,7 +2,7 @@
 
 Every conclusion from the project in one place, newest notebook last. If you are new to the project or to data science, read "Start here" and the word list first. Each finding gives what we were looking for, the key numbers, what it means, and what's next. The notebook step behind each one is named in brackets, and every number comes from that step's saved output.
 
-This document grows as each notebook is finished. **Status: notebook 01 of 4 finished.**
+**Status: all four notebooks finished.**
 
 ## Start here: the project in plain English
 
@@ -10,9 +10,9 @@ This document grows as each notebook is finished. **Status: notebook 01 of 4 fin
 
 **The data.** The Forest Covertype dataset: 581,012 plots of the Roosevelt National Forest in northern Colorado, each a square about 30 meters on a side. Each plot is described only by map measurements (elevation, slope, distance to water, roads and past fires, wilderness area and soil type), and labeled with which of seven tree covers grows there.
 
-**What's been built so far.** A fair way to test models (the same 5,000 plots, never seen during training, score everything) and a baseline: how well a plain decision tree does with no tuning at all.
+**What was built.** A fair way to test models (the same 5,000 plots, never seen during training, score everything); a baseline, a plain decision tree with no tuning; an improvement loop that builds, scores, keeps and changes models for 20 generations; a race between that loop, Optuna and random guessing; and a collapse loop in which each generation learns only from data the previous one made up.
 
-**The answer so far.** A plain decision tree gets **77.2%** of new plots right, against 48.8% for always guessing the most common tree. It memorizes its training plots, and it mixes up trees that grow in the same places. Those two weaknesses are what the improvement loop in notebook 02 has to fix.
+**The answer.** A plain decision tree gets **77.2%** of new plots right. The improvement loop found a model that gets **87.3%**, and in a fair race it was the most reliable way to search, though a lucky random search came close and no method did better than 87.3%. When models learned only from made-up data, accuracy fell to **64.4%** in ten generations, the rarest trees vanishing first, while the data still looked as varied as the real thing. Keeping half real data held it near **81%**. A program can improve models on its own; it needs real data to stay honest.
 
 ## Words used in this document
 
@@ -27,6 +27,12 @@ This document grows as each notebook is finished. **Status: notebook 01 of 4 fin
 | **Recall** | Of the plots that really are a given cover type, the share the model found. |
 | **Precision** | Of the plots the model called a given cover type, the share that really were. |
 | **Stratified sample** | A sample drawn so every cover type keeps the same share it has in the full data. |
+| **Seed** | The number that fixes a run's random choices. The same seed gives the same run; different seeds show how much a result depends on luck. |
+| **Optuna** | A widely used tuning library. It learns from the scores so far which settings look promising and tries those next. |
+| **Made-up (synthetic) data** | Plots produced by a generator model, not measured in the forest. |
+| **Gaussian mixture** | The generator used here: it describes each cover type's plots as a few overlapping bell curves and draws new plots from them. |
+| **Model collapse** | What happens when models learn from earlier models' output instead of real data: each copy is a little worse, and rare cases fade first. |
+| **Diversity** | Here, the spread of each measured feature in a generation's data, as a share of the real data's spread. |
 
 ## The short version, in numbers
 
@@ -47,6 +53,12 @@ The improvement loop then reached **87.3%** after 20 generations, 10 points high
 | 9 | Forests won | All 26 models above the baseline were forests | 02, Step 8 |
 | 10 | The winner helped the common trees most | 1,141 → 637 mistakes; Aspen 51%; Cottonwood/willow 65% → 48% | 02, Step 9 |
 | 11 | Still memorizing, but the gap halved | 22.8 → 12.7 points | 02, Step 10 |
+| 12 | The loop was the most reliable searcher | Middle run: loop 87.20%, Optuna 87.04%, random 86.32% | 03, Step 4 |
+| 13 | Random guessing leads early; the loop keeps climbing | At 20 models random leads; loop ahead from 30 | 03, Step 5 |
+| 14 | Nothing beat 87.26% | 1 of 15 runs matched it | 03, Step 6 |
+| 15 | Made-up data breaks the model; real data holds it | 87.26% → 64.36% (made-up only), 81.04% (half real) | 04, Steps 3–5 |
+| 16 | The damage was invisible to a simple check | Diversity 0.99–1.00 every generation | 04, Step 6 |
+| 17 | The rarest cover types fade first | Cottonwood/willow 47.8% → 8.7% | 04, Step 7 |
 
 ## Notebook 01: Data and baseline
 
@@ -166,8 +178,52 @@ The loop builds ten models, keeps the best three, changes each a little to make 
 
 ## Notebook 03: The search race
 
-Findings will be added here when notebook 03 is finished.
+Three ways of searching the same five settings get the same budget of 50 models, five runs each with different seeds: random guessing, notebook 02's loop, and Optuna. Random guessing and the loop share their first ten models by design, so any difference after that is the loop's keep-and-change step.
+
+### Finding 12. The loop was the most reliable searcher
+
+**Key numbers.** Final best per run (seeds 1, 2, 3, 4, 42). Loop: 86.94, 87.20, 87.22, 87.10, 87.26% (middle 87.20%). Optuna: 87.04, 87.20, 86.56, 86.44, 87.22% (middle 87.04%). Random guessing: 86.52, 84.78, 85.28, 86.32, 87.20% (middle 86.32%). Every run beat the 77.2% baseline by at least 7.6 points.
+
+**What it means.** The loop's worst run beat random guessing's typical run. Against Optuna the gap (0.16 of a point, about 8 plots of 5,000) is too small to call with five runs each. The loop's advantage is dependability more than a higher ceiling.
+
+**What's next.** Follow the runs model by model. [Notebook 03, Step 4]
+
+### Finding 13. Random guessing leads early; the loop keeps climbing
+
+**Key numbers.** Middle run's best so far, after 10 / 20 / 30 / 50 models. Random: 84.28 / 86.32 / 86.32 / 86.32%. Loop: 84.28 / 85.86 / 86.40 / 87.20%. Optuna: 84.52 / 84.88 / 86.08 / 87.04%.
+
+**What it means.** Random guessing found a good model around model 17 and nothing better after. The loop passed it by model 30 by refining a good region. Optuna's first ten models are random by design; it then climbed steadily.
+
+**What's next.** How many models each method needed to match notebook 02. [Notebook 03, Step 5]
+
+### Finding 14. Nothing beat 87.26%
+
+**Key numbers.** One run of 15 matched notebook 02's 87.26%: the loop with seed 42 (notebook 02's own run), at its 22nd model. Every loop run, three of Optuna's and one of random guessing's finished within 0.32 of a point of it.
+
+**What it means.** Notebook 02's winner (extra trees, 300 trees, depth limit 40, leaf size 1, every feature) looks close to the ceiling of these five settings on this data. The differences between methods (under 1 point) are small next to what any search gained over the plain tree (about 10 points). [Notebook 03, Step 6]
 
 ## Notebook 04: Model collapse
 
-Findings will be added here when notebook 04 is finished.
+Generation 0 trains notebook 02's winner on the real plots. Each later generation fits a generator (one Gaussian mixture per cover type) to the previous generation's training plots, makes up 15,000 new plots, and trains on those. Every generation is scored on the same 5,000 real held-out plots. A second run keeps half real plots in every generation.
+
+### Finding 15. Made-up data breaks the model; real data holds it
+
+**Key numbers.** Made-up data only: 87.26% (generation 0), 71.62% (1), 68.98% (2), 68.04% (5), 64.36% (10). Half real: 81.82% (1), then 81.0% to 82.2% through generation 10.
+
+**What it means.** The first copy cost 15.6 points and put the model below the plain tree; each later copy cost a little more. Keeping half real data cost 5 to 6 points but stopped the slide completely. One made-up plot shown had a negative distance to water: the generator copies the overall shape of the data, not every rule real plots obey.
+
+**What's next.** Find out what the copies lose. [Notebook 04, Steps 2 to 5]
+
+### Finding 16. The damage was invisible to a simple check
+
+**Key numbers.** Diversity 0.99 to 1.00 in every generation; elevation spread 276 to 279 m against 279 m real; elevation histograms of generations 0, 1, 5 and 10 cover the same range and spread (the first copy smooths a few bumps; later copies barely change it).
+
+**What it means.** The usual picture of model collapse, data narrowing toward the average, did not happen here. What was lost is how features go together within each cover type, which a feature-by-feature check cannot see. Only accuracy on real data revealed the damage: a loop can look healthy on simple checks while what matters drains away.
+
+**What's next.** See which cover types paid for it. [Notebook 04, Step 6]
+
+### Finding 17. The rarest cover types fade first
+
+**Key numbers.** Share found, generation 0 → 10 with made-up data only (half real in brackets): Cottonwood/willow 47.8% → 8.7% (43.5%), Douglas-fir 78.5% → 43.6% (51.7%), Aspen 51.2% → 25.6% (34.1%), Lodgepole pine 92.1% → 67.5% (86.5%), Spruce/fir 83.3% → 60.9% (78.2%), Ponderosa pine 92.9% → 77.3% (87.7%), Krummholz 80.8% → 76.8% (74.6%).
+
+**What it means.** Rare types have the fewest plots for a generator to learn from, so their patterns blur fastest. Krummholz, rare but defined mostly by very high elevation, held up. Even with half real data, Douglas-fir and Aspen stayed well down. [Notebook 04, Step 7]

@@ -59,8 +59,8 @@
     <div class="mll-notes">
       <div><h3>What we're looking for</h3><p>Whether learning from made-up data costs anything, and how quickly the cost adds up from one generation to the next.</p></div>
       <div><h3>How to read it</h3><p>Generation 0 trained on the real plots. Each later point is one more copy of a copy. A falling line means each copy knows the real forest less well. The second line keeps half real plots in every generation.</p></div>
-      <div><h3>What it means</h3><p class="mll-wait">Written from the real run in milestone 4.</p></div>
-      <div><h3>What's next and why</h3><p>Accuracy shows that something is lost. The next chart shows what is lost: the variety in the data.</p></div>
+      <div><h3>What it means</h3><p>The first copy did most of the damage: 87.3% on real plots fell to 71.6%, already below the plain decision tree's 77.2%. Each later copy lost a little more, to 64.4% by generation 10. Keeping half real plots in every generation stopped the slide: accuracy held at about 81% to 82% for all ten generations. The rarest cover types faded most: Cottonwood/willow went from 11 of its 23 plots found to 2.</p></div>
+      <div><h3>What's next and why</h3><p>Accuracy shows that something is lost. The next chart checks the usual suspect: whether the made-up data lost its variety.</p></div>
     </div>
   </section>
 
@@ -72,16 +72,16 @@
     <div class="mll-chart" id="chart-diversity" role="img" aria-label="Line chart of how much variety remains in the data each generation"></div>
     <p class="mll-chart-caption">Variety left in the synthetic data, as a share of the real data's spread. 100% means as varied as the real forest.</p>
     <div class="mll-notes">
-      <div><h3>What we're looking for</h3><p>Whether the made-up data drifts toward the average and drops the unusual plots: rare tree covers, very high or very low ground.</p></div>
+      <div><h3>What we're looking for</h3><p>Model collapse is usually described as made-up data drifting toward the average and dropping the unusual plots: very high or very low ground, extreme distances.</p></div>
       <div><h3>How to read it</h3><p>The line tracks the spread of the features, averaged across them. A drop from 100% toward 0% means every plot is starting to look the same.</p></div>
-      <div><h3>What it means</h3><p class="mll-wait">Written from the real run in milestone 4.</p></div>
-      <div><h3>What's next and why</h3><p>A single number hides how the data changes, so the chart below shows one feature, elevation, before and after.</p></div>
+      <div><h3>What it means</h3><p>Not here. The variety stayed at 99% to 100% of the real data's every generation, so each feature on its own kept its spread. What was lost is how the features go together: which soil types occur at which elevations for Aspen, say. Each copy blurs those links a little more. This simple check saw nothing wrong while accuracy on real plots fell by 23 points, which is the quiet way loops break.</p></div>
+      <div><h3>What's next and why</h3><p>The chart below shows one feature, elevation, for any generation against the real data: the first copy smooths a few bumps, then the shape hardly moves, even though the copies know the forest less and less well.</p></div>
     </div>
   </section>
 
   <section>
     <h2>Elevation, generation by generation</h2>
-    <p>Elevation is the strongest clue to which trees grow on a plot. Slide to watch its range narrow as the copies pile up.</p>
+    <p>Elevation is the strongest clue to which trees grow on a plot. Slide through the generations: it keeps its range and spread through every copy (the first copy only smooths a few bumps), which is why simple checks miss the damage.</p>
     <div class="mll-control">
       <label for="col-pick">Compare real data with generation</label>
       <input type="range" id="col-pick" min="1" max="10" value="10">

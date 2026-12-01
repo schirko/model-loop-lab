@@ -139,7 +139,9 @@ print(f"Done in {(time.time() - start) / 60:.1f} minutes. Rows logged: {len(resu
 One line per run. "Models" is how many distinct models that run trained (at most 50). The minutes climb fastest during the first searcher's runs; later runs reuse scores already in memory.
 
 ### What it means
-*Written from the real run.*
+* **The race took 15.7 minutes on Scott's PC** and logged 738 models across the 15 runs. Shared scores meant many were trained only once.
+* **A built-in check passed.** The loop with seed 42 is exactly notebook 02's run: it stopped after 38 models, as notebook 02's loop did, with the same best score, 87.26%. The other four loop runs found new settings until they had spent all 50 models.
+* **Every run, of every searcher, beat the 77.2% baseline by at least 7.6 points.** Searching itself is what pays; the question is only how reliably each searcher finds the top.
 
 ### What's next and why
 The lines are easier to compare side by side. Step 4 puts every run's final score on one chart."""),
@@ -176,7 +178,10 @@ plt.show()"""),
 The first table gives each searcher's median, lowest and highest final score over its five runs; the second gives every run. In the chart each dot is one run, the short vertical bar is the searcher's median, and the dotted line is notebook 02's 87.26%. Saved as `race_finals.png`.
 
 ### What it means
-*Written from the real run.*
+* **The loop was the most reliable searcher.** All five of its runs finished between 86.94% and 87.26% (median 87.20%). Optuna's runs spread from 86.44% to 87.22% (median 87.04%), random guessing's from 84.78% to 87.20% (median 86.32%).
+* **The loop's worst run beat random guessing's typical run.** Random guessing's best run (87.20%, seed 42) is the lucky draw notebook 02 started from: the same ten random models.
+* **The gaps at the top are small.** The loop's median beats Optuna's by 0.16 of a point, about 8 plots out of 5,000; with five runs each, that is too close to call a clear win over Optuna. Against random guessing the loop is clearly better: about 0.9 of a point higher in a typical run, and far less dependent on luck.
+* **No searcher beat 87.26%.** Notebook 02's winner is still the best model found anywhere in the race, which suggests it sits near the ceiling of what these five settings can do on this data.
 
 ### What's next and why
 The final score is only half the story. A searcher that gets there in 10 models is better than one that needs 45, because every model costs time. Step 5 follows each run model by model."""),
@@ -215,7 +220,10 @@ print(table.to_string(float_format="{:.2%}".format))"""),
 Up to model 10, the blue and green lines match: the loop and random guessing share their first ten models. Thin lines are single runs; the thick line is the median of a searcher's five runs at each point. Lines only go up or stay flat, because each shows the best found so far. A run that stopped early (the loop, if it runs out of new settings) stays flat at its final best. The table reads the thick lines at 5, 10, 20, 30 and 50 models. Saved as `race_curves.png`.
 
 ### What it means
-*Written from the real run.*
+* **Up to model 10 everyone is level** (about 84.3% to 84.5%); the loop and random guessing are identical there by design.
+* **Random guessing got lucky early, then stopped.** Its median run jumped at model 17 and was ahead at model 20 (86.32%, against 85.86% for the loop and 84.88% for Optuna), but never improved after that.
+* **The loop kept climbing.** It passed random guessing by model 30 (86.40%) and reached 87.20% by model 50. Keeping the best and changing them a little pays off later, once it is refining a good region rather than searching blind.
+* **Optuna started slowest and finished strong.** Its first ten models are random by design while it gathers evidence; it then climbed steadily to 87.04%.
 
 ### What's next and why
 One number makes "faster" concrete: how many models each searcher needed to match what notebook 02's loop finally found."""),
@@ -244,7 +252,9 @@ print(f"Best model in the whole race: {top['label']} at {top['best']:.2%} "
 "Runs reaching target" counts runs that matched 87.26% within their budget; "models to target" is the median number of models those runs needed. The by-seed table shows each run, blank where it never got there. The last line names the single best model any searcher found.
 
 ### What it means
-*Written from the real run.*
+* **Only 1 of the 15 runs matched notebook 02's 87.26%:** the loop with seed 42, at its 22nd model. That is notebook 02's own run, so no other run got there within 50 models.
+* **Most came close.** Every loop run, three of Optuna's and one of random guessing's finished within 0.32 of a point of it; random guessing's worst run finished 2.5 points short.
+* **The best model in the whole race** is notebook 02's winner: extra trees, 300 trees, depth limit 40, leaf size 1, feature share 1.0.
 
 ### What's next and why
 The race's results go to the website, replacing the sample race chart on The loop works page."""),
@@ -270,7 +280,17 @@ Run the build (`.venv\\\\Scripts\\\\python scripts/build_site.py`); it should li
 
     md("""## Notebook 03 in short
 
-*Written from the real run.*"""),
+| Question | Answer |
+|---|---|
+| Did any searcher beat notebook 02's 87.26%? | No. It is still the best model found, from any searcher (Steps 4 and 6) |
+| Which searcher was most reliable? | The evolution loop: five runs between 86.94% and 87.26%, median 87.20% (Step 4) |
+| How did Optuna do? | Close behind: median 87.04%, a slower start and a strong finish (Steps 4 and 5) |
+| How did random guessing do? | Median 86.32% with a wide spread (84.78% to 87.20%): good draws are luck (Step 4) |
+| When did the loop pull ahead? | After about 30 models; random guessing was ahead at 20 (Step 5) |
+
+**The honest answer to "is the loop worth having?"** Yes, modestly. On the same budget, the loop gave the most dependable result: its typical run beat random guessing's by about 0.9 of a point and matched Optuna's. But the differences between searchers (under 1 point) are small next to what any search gained over the plain tree (about 10 points), and a lucky random draw can come within a whisker of the best. A program can find better models on its own; how it searches matters less than searching at all.
+
+Notebook 04 turns to the other side of the question: what happens when models learn from data other models made up."""),
 ]
 
 nb = nbf.v4.new_notebook(cells=cells, metadata={

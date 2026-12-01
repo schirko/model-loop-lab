@@ -4,7 +4,7 @@ How to get every part of Model Loop Lab back after a loss: the code, the results
 
 **Kept current by Claude.** Every work item that adds, removes or changes a file, a package, a tool or a published page updates this document in the same change. `tests/test_recovery_docs.py` fails if a project file is not listed in Section 3, or if a package in `requirements.txt` is not pinned, so the document cannot quietly fall behind.
 
-**Last reviewed:** 2026-11-28 (E-036), after the notebook 03 and 04 runs.
+**Last reviewed:** 2026-11-28 (E-012, E-014, E-021): all four notebooks finished, no sample data left on the site.
 
 **Outside this document, by Scott's decision:** the OVHcloud VPS, Coolify, Neon and GitHub accounts themselves. This document assumes they exist and work; it covers what Model Loop Lab puts into them and needs from them.
 
@@ -232,8 +232,8 @@ cd B:\Development\Python\model-loop-lab; .venv\Scripts\Activate.ps1
 |---|---|---|---|
 | 01 | Covertype (downloads about 11 MB into `data/` the first time) | `results/web/baseline.json`, 5 charts | a few minutes |
 | 02 | `baseline.json` | `results/evolution_log.csv`, `evolution.json`, 5 charts | about 2 minutes |
-| 03 | `baseline.json`, `evolution.json` | `results/race_log.csv`, `search_compare.json`, 2 charts | about 20 minutes |
-| 04 | `baseline.json`, `evolution_log.csv` | `results/collapse_log*.csv`, `collapse.json`, 4 charts | about 5 to 10 minutes |
+| 03 | `baseline.json`, `evolution.json` | `results/race_log.csv`, `search_compare.json`, 2 charts | about 16 minutes |
+| 04 | `baseline.json`, `evolution_log.csv` | `results/collapse_log*.csv`, `collapse.json`, 4 charts | about 2 minutes |
 
 Every random step uses seed 42 (and seeds 1 to 4 in the race), so the same package versions give the same numbers. Compare with Section 11. A different scikit-learn version can shift numbers slightly; that is why the packages are pinned.
 
@@ -296,12 +296,12 @@ The card lives in `scott/index.html`, which this project never edits. To re-crea
 | Field | Value |
 |---|---|
 | Title | Model Loop Lab |
-| Status | In progress (changes to Live with E-021) |
+| Status | Live |
 | Link | https://schirko.com/scott/model-loop-lab/ ("Open the project") |
 | Code | https://github.com/schirko/model-loop-lab ("View code on GitHub") |
 | Screenshot | `images/screenshots/model-loop-lab.png` |
-| Text | Can AI build better AI? A program builds ten models on Colorado forest data, scores them on plots they never trained on, keeps the best three, changes them a little and goes again. The project measures how much each generation actually improves, then runs a second loop that gets worse instead. |
-| Tags | Python, scikit-learn, Evolutionary search, Experiment design |
+| Text | Can AI build better AI? A program builds models on Colorado forest data, keeps the best and improves them, lifting accuracy from 77% to 87%, and proves the most reliable way to search in a fair race against Optuna and random guessing. A second loop trains each generation only on data the last one made up: accuracy slides to 64%, the rarest trees vanish first, and keeping real data stops it. |
+| Tags | Python, scikit-learn, Optuna, Evolutionary search, Experiment design |
 
 ---
 
@@ -327,4 +327,5 @@ The card lives in `scott/index.html`, which this project never edits. To re-crea
 
 | Date | Change |
 |---|---|
+| 2026-11-28 | Card text and status updated to Live (E-021); notebooks 03 and 04 finished. |
 | 2026-11-28 | Created (E-036). Packages pinned (`requirements.txt`, `requirements-lock.txt`, `requirements-presentation.txt`, `presentation/package.json`); the deck's theme step moved into the project (`presentation/theme.js`) so the presentation no longer depends on files outside it; recovery check test added. |

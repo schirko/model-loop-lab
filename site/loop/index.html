@@ -74,7 +74,7 @@
     <div class="mll-notes">
       <div><h3>What we're looking for</h3><p>Which method finds a good model with the fewest tries. Trying models costs time and computing power, so getting there sooner matters.</p></div>
       <div><h3>How to read it</h3><p>Lines only go up or stay flat, because each shows the best result found so far. A line that climbs earlier found good settings faster. Where the lines end shows how good each method's final pick was.</p></div>
-      <div><h3>What it means</h3><p class="mll-wait">Written from the real run in milestone 3.</p></div>
+      <div><h3>What it means</h3><p>Each method ran five times with different random seeds. The loop was the most reliable: all five runs finished between 86.9% and 87.3% (middle run 87.2%). Optuna finished between 86.4% and 87.2% (middle 87.0%), random guessing between 84.8% and 87.2% (middle 86.3%). Random guessing was ahead at 20 models but then stopped improving; the loop passed it by 30 and kept climbing. No method beat notebook 02's 87.26%. The loop is worth having, but modestly: the differences between methods are under a point, while any search gained about 10 points over the plain tree.</p></div>
       <div><h3>What's next and why</h3><p>The table below opens up any generation to show which settings were winning, which explains why the scores moved.</p></div>
     </div>
   </section>

@@ -48,13 +48,13 @@
       <a class="mll-btn" href="/scott/model-loop-lab/docs/FINDINGS.html">Findings explained</a>
       <a class="mll-btn" href="https://github.com/schirko/model-loop-lab">View code on GitHub</a>
     </div>
-    <p class="mll-byline">By Scott Schirkofsky · Notebooks 01 and 02 of 4 finished; this page grows as each notebook is completed.</p>
+    <p class="mll-byline">By Scott Schirkofsky · All four notebooks finished.</p>
 
     <ul class="mll-stats" aria-label="Headline numbers">
       <li><strong>77.2%</strong><span>The baseline: a plain decision tree, right on plots it never saw. The number to beat.</span></li>
-      <li><strong>87.3%</strong><span>The loop's best model after 20 generations: an extra-trees forest, 10 points higher.</span></li>
-      <li><strong>0.06 pts</strong><span>All the loop added after generation 1. Ten random models had already found the rest.</span></li>
-      <li><strong>51%</strong><span>Of Aspen plots found by the winner (44% by the plain tree). The rare types lag.</span></li>
+      <li><strong>87.3%</strong><span>The best model any search found: an extra-trees forest, 10 points higher. Nothing beat it.</span></li>
+      <li><strong>64.4%</strong><span>The same kind of model after ten generations of learning only from made-up data.</span></li>
+      <li><strong>81.0%</strong><span>After ten generations when half of every generation's data is real. Real data stops the slide.</span></li>
     </ul>
 
     <figure class="mll-figure mll-panel">
@@ -67,14 +67,15 @@
     <h2 id="plain">The project in plain English</h2>
     <p><strong>The question.</strong> New AI systems are increasingly built with help from older ones. Can a program design, test and improve its own models, and does it get better each round? And what happens when models learn from data that other models made up instead of from the real world?</p>
     <p><strong>The data.</strong> 581,012 plots of the Roosevelt National Forest in northern Colorado, each a square about 30 meters on a side, described only by map measurements: elevation, slope, distance to water, roads and past fires, wilderness area and soil type. The job is to say which of seven tree covers grows there, such as Spruce/fir or Lodgepole pine.</p>
-    <p><strong>What we know so far.</strong> A plain decision tree with no tuning gets <strong>77.2%</strong> of plots right that it has never seen, against 48.8% for always guessing the most common tree. It memorizes its training plots (100% on those) and mixes up neighbors: trees that grow at the same elevations on the same soils. That 77.2% is the number every later model has to beat.</p>
-    <p><strong>The loop so far.</strong> Run for 20 generations, the improvement loop reached <strong>87.3%</strong>, about 10 points above the plain tree. The surprise is where that gain came from: ten random models in the first generation had already found almost all of it, and the loop then settled on one kind of model and stopped finding anything better.</p>
+    <p><strong>The baseline.</strong> A plain decision tree with no tuning gets <strong>77.2%</strong> of plots right that it has never seen, against 48.8% for always guessing the most common tree. It memorizes its training plots (100% on those) and mixes up neighbors: trees that grow at the same elevations on the same soils. That 77.2% is the number every later model has to beat.</p>
+    <p><strong>The loop.</strong> Run for 20 generations, the improvement loop reached <strong>87.3%</strong>, about 10 points above the plain tree. The surprise is where that gain came from: ten random models in the first generation had already found almost all of it, and the loop then settled on one kind of model and stopped finding anything better.</p>
     <p><strong>Inside the winner.</strong> It makes 44% fewer mistakes than the plain tree and gains most on Douglas-fir, but Aspen is still at 51% and the rarest type got worse: the loop improved exactly what it was scored on, overall accuracy, and that is dominated by the two common trees. It still memorizes every training plot; it simply averages 300 trees whose mistakes cancel out.</p>
-    <p><strong>What comes next.</strong> Notebook 03 races it against Optuna, a standard tuning tool, and against random guessing. Notebook 04 runs the copy-of-a-copy loop and measures what is lost. Their findings will be added here as each one is finished.</p>
+    <p><strong>The race.</strong> Given the same budget of 50 models, five times each, the loop was the most reliable searcher (every run between 86.9% and 87.3%), just ahead of Optuna, a standard tuning tool, and clearly ahead of random guessing, whose runs ranged from 84.8% to 87.2%. No search beat 87.3%. The loop is worth having, but how a program searches matters much less than searching at all.</p>
+    <p><strong>Where the loop breaks.</strong> When each generation learned only from data the previous generation made up, the first copy cost 15.6 points and accuracy kept sliding, to 64.4% after ten generations, below the plain tree. The rarest cover types faded first. Yet the made-up data looked as varied as the real data, so a simple check saw nothing wrong. Keeping half real data in every generation held accuracy near 81%.</p>
   </section>
 
   <section aria-labelledby="findings">
-    <h2 id="findings">Key findings so far</h2>
+    <h2 id="findings">Key findings</h2>
     <ul class="mll-findings">
       <li><strong>Map measurements carry real information.</strong> A plain decision tree is right on 77.2% of held-out plots; always guessing Lodgepole pine is right on 48.8%. The 28-point gap is what elevation, soil and the rest are worth. <span class="mll-src">Notebook 01, Step 5</span></li>
       <li><strong>The plain tree memorized its training plots.</strong> It scores 100% on the 15,000 plots it learned from, by asking up to 33 yes/no questions and ending in 2,341 final answers, about one for every six training plots. On new plots it is wrong 1,141 times out of 5,000. That 23-point gap is overfitting. <span class="mll-src">Notebook 01, Step 7</span></li>
@@ -86,8 +87,12 @@
       <li><strong>Forests won; a single tree never beat the baseline.</strong> 26 of the 37 distinct models beat 77.2%, every one of them a forest. Extra trees had a median of 87.0%, random forests a best of 84.9%. <span class="mll-src">Notebook 02, Step 8</span></li>
       <li><strong>The winner helped the common trees most.</strong> Mistakes fell from 1,141 to 637 and Douglas-fir rose 26 points, but Aspen only reached 51% and Cottonwood/willow fell from 65% to 48% (15 of 23 plots to 11). The loop was steered by overall accuracy, and 85% of plots are Spruce/fir or Lodgepole pine. <span class="mll-src">Notebook 02, Step 9</span></li>
       <li><strong>Still memorizing, but the gap halved.</strong> Like the plain tree, the winner scores 100% on its training plots. Its held-out score rose, so the gap fell from 22.8 to 12.7 points. <span class="mll-src">Notebook 02, Step 10</span></li>
+      <li><strong>The loop was the most reliable searcher.</strong> With the same 50-model budget, five runs each, the loop's runs finished between 86.94% and 87.26% (middle run 87.20%), Optuna's between 86.44% and 87.22% (87.04%), random guessing's between 84.78% and 87.20% (86.32%). <span class="mll-src">Notebook 03, Step 4</span></li>
+      <li><strong>Random guessing gets lucky early; the loop keeps climbing.</strong> At 20 models random guessing's middle run led (86.32% against the loop's 85.86%), then never improved; the loop passed it by 30 models. No run of any method beat notebook 02's 87.26%. <span class="mll-src">Notebook 03, Steps 5 and 6</span></li>
+      <li><strong>Learning only from made-up data breaks the model.</strong> The first generation trained on made-up plots fell from 87.26% to 71.62% on real plots; ten generations in, 64.36%, below the plain tree. Keeping half real data held it between 81.0% and 82.2% throughout. <span class="mll-src">Notebook 04, Steps 3 to 5</span></li>
+      <li><strong>The damage was invisible to a simple check.</strong> The made-up data kept 99% to 100% of the real data's spread, feature by feature, every generation. What was lost is how features go together for each cover type, which only accuracy on real plots revealed. <span class="mll-src">Notebook 04, Step 6</span></li>
+      <li><strong>The rarest cover types faded first.</strong> After ten generations of made-up data, Cottonwood/willow went from 47.8% found to 8.7% (11 of 23 plots to 2), Aspen from 51% to 26%, Douglas-fir from 79% to 44%. <span class="mll-src">Notebook 04, Step 7</span></li>
     </ul>
-    <p class="mll-note">Findings from notebooks 03 and 04 (how the loop compares with Optuna and random guessing, and what model collapse costs) will be added here as each notebook is finished.</p>
 
     <div class="mll-figgrid">
       <figure class="mll-figure">
@@ -121,6 +126,22 @@
       <figure class="mll-figure">
         <img src="/scott/model-loop-lab/images/train_vs_heldout.png" alt="Dot chart of training and held-out accuracy. The plain tree scores 100% and 77.2%, a 22.8-point gap; the winner scores 100% and 87.3%, a 12.7-point gap." onerror="this.closest('figure').hidden=true">
         <figcaption>Both models score 100% on the plots they learned from. The winner's gap to new plots is about half the plain tree's.</figcaption>
+      </figure>
+      <figure class="mll-figure">
+        <img src="/scott/model-loop-lab/images/race_finals.png" alt="Dot chart of the final best score of each of five runs for three search methods. The evolution loop's five runs cluster between 86.9% and 87.3%; Optuna's spread from 86.4% to 87.2%; random guessing's from 84.8% to 87.2%." onerror="this.closest('figure').hidden=true">
+        <figcaption>The search race: each dot is one run's final best score, the short bar each method's middle run. The loop's runs are the tightest and highest.</figcaption>
+      </figure>
+      <figure class="mll-figure">
+        <img src="/scott/model-loop-lab/images/race_curves.png" alt="Step chart of best accuracy so far against models tried, for three methods. Random guessing jumps ahead around model 17 and stays flat; the loop passes it by model 30 and ends highest at 87.2%; Optuna starts slowest and ends at 87.0%." onerror="this.closest('figure').hidden=true">
+        <figcaption>Best score so far, model by model (thick lines: the middle of five runs). Random guessing leads early and stalls; the loop climbs past it.</figcaption>
+      </figure>
+      <figure class="mll-figure">
+        <img src="/scott/model-loop-lab/images/collapse_accuracy.png" alt="Line chart over ten generations. With made-up data only, accuracy on real plots falls from 87.3% to 71.6% at generation 1 and to 64.4% by generation 10, below the 77.2% baseline. With half real data, it drops to about 82% and stays flat." onerror="this.closest('figure').hidden=true">
+        <figcaption>Model collapse: accuracy on real plots when each generation learns from the last one's made-up data (amber), and when half the data stays real (green).</figcaption>
+      </figure>
+      <figure class="mll-figure">
+        <img src="/scott/model-loop-lab/images/collapse_recall.png" alt="Dot chart of each cover type's share found at generation 0 and after ten generations. Every type falls with made-up data only, most of all Cottonwood/willow (48% to 9%), Douglas-fir and Aspen; half real data keeps most types near their starting level." onerror="this.closest('figure').hidden=true">
+        <figcaption>Which cover types fade after ten generations of made-up data (amber) against the start (gray) and half real data (green diamond). The rare types fall furthest.</figcaption>
       </figure>
     </div>
   </section>
@@ -173,6 +194,9 @@
       <li><strong>Sampled and split</strong> it fairly: 20,000 plots drawn so every cover type keeps its exact share, then 15,000 for training and 5,000 held out, with no plot on both sides. One random seed (42) drives every step, so every result repeats exactly.</li>
       <li><strong>Scored</strong> every model the same way, through one shared function: train a fresh copy, then measure accuracy on the same 5,000 held-out plots.</li>
       <li><strong>Measured the baseline:</strong> a plain decision tree, against guessing and against its own training plots, broken down by cover type and by which cover types get confused.</li>
+      <li><strong>Ran the loop:</strong> ten models a generation, keep the best three, change each a little, for 20 generations, then looked inside the winner.</li>
+      <li><strong>Raced it</strong> against Optuna and random guessing on an equal budget, five runs each, so luck shows up as spread instead of deciding the result.</li>
+      <li><strong>Broke it on purpose:</strong> ten generations of models trained only on data the previous generation made up (Gaussian mixtures), against a run that keeps half real data.</li>
       <li><strong>Tested.</strong> More than 60 automated tests check the sampling, the split, the scoring, the files the site reads, that every page carries the portfolio's back bar and noindex tag, and that this page quotes the same baseline as the saved results. They run on every change.</li>
       <li><strong>Published</strong> this site from the notebooks' saved results with one script, so every number and chart matches the latest run, and each finished notebook appears as a web page.</li>
     </ol>
@@ -198,18 +222,18 @@
         </a>
       </li>
       <li>
-        <div class="mll-card">
+        <a class="mll-card" href="/scott/model-loop-lab/notebooks/03_search_race.html">
           <span class="mll-card-title">The search race: is the loop better than the alternatives?</span>
-          <span class="mll-card-text">The loop, Optuna and random guessing each get the same 200 tries on the same plots. Who finds a good model first, and who ends highest.</span>
-          <span class="mll-card-status">Planned</span>
-        </div>
+          <span class="mll-card-text">The loop, Optuna and random guessing each get the same 50 models, five runs each. The loop is the most reliable; nothing beats 87.26%. Seven steps.</span>
+          <span class="mll-card-status is-done">Read it</span>
+        </a>
       </li>
       <li>
-        <div class="mll-card">
+        <a class="mll-card" href="/scott/model-loop-lab/notebooks/04_model_collapse.html">
           <span class="mll-card-title">Model collapse: what happens when models learn only from other models?</span>
-          <span class="mll-card-text">Each generation learns only from data the previous one made up. How accuracy on real plots and the variety in the data drain away, and which trees vanish first.</span>
-          <span class="mll-card-status">Planned</span>
-        </div>
+          <span class="mll-card-text">Ten generations of learning from made-up data: 87.3% falls to 64.4%, the rare cover types fade first, and a simple check of the data sees nothing wrong. Half real data holds it near 81%. Eight steps.</span>
+          <span class="mll-card-status is-done">Read it</span>
+        </a>
       </li>
     </ol>
   </section>
